@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapelka · Tiles</title>
+<meta name="claude:search" content="Prototype hero of the Kapelka landing page. Pastel category tiles of a month's spending fall onto the screen with physics; the visitor grabs and throws them, then one button snaps them into a tidy bento grid with the month's total, and another shakes them loose again. English and Russian, sound toggle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@300..900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: playful, physical, then satisfyingly tidy.
+IDEA: a month of spending is a heap of pieces; Kapelka puts them in order with one tap.
+PICTURE: pastel tiles sized by spend, falling, colliding, thrown; then a bento grid.
+COLOUR and TYPE: product neutrals, pastel tiles with ink text; Unbounded for tiles and title, Onest for text.
+LAYOUT: title top-left, controls under it, tiles fill the floor; same on phones with smaller tiles.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f5,#111214);--card:light-dark(#fff,#1b1c1f);--track:light-dark(#e7e7ec,#26272b);--ink:light-dark(#141416,#f4f4f6);--muted:light-dark(#5d5d66,#a3a3ad);--pi:#141416;
+--disp:"Unbounded",system-ui,sans-serif;--text:"Onest",system-ui,sans-serif;--spring:cubic-bezier(.34,1.56,.64,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--text);overflow:hidden;-webkit-font-smoothing:antialiased;touch-action:none;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.top{position:fixed;inset:0 0 auto;z-index:5;padding:clamp(16px,2.4vw,32px) max(4vw,16px);pointer-events:none}
+.top>*{pointer-events:auto}
+.bar{display:flex;align-items:center;gap:10px}
+.brand{margin-right:auto;font:600 18px/1 var(--disp);letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.brand i{width:20px;height:20px;border-radius:7px;background:#ffd6e0;box-shadow:8px 8px 0 -2px #cfe3ff}
+.pill{height:44px;padding:0 18px;border-radius:999px;background:var(--track);display:inline-flex;align-items:center;gap:8px;font-weight:500;white-space:nowrap;transition:transform .25s var(--spring)}
+.pill:hover{transform:translateY(-2px)}
+.circle{width:44px;padding:0;justify-content:center}
+.lang{padding:4px}.lang:hover{transform:none}.lang button{height:36px;padding:0 12px;border-radius:999px;font-weight:600;font-size:14px;color:var(--muted)}.lang button[aria-pressed=true]{background:var(--card);color:var(--ink)}
+.cta{background:var(--ink);color:var(--bg)}.cta small{opacity:.65}
+.head{margin-top:clamp(28px,7vh,80px);pointer-events:none}
+h1{font:300 clamp(36px,6.4vw,100px)/.95 var(--disp);letter-spacing:-.05em;margin:0;max-width:11ch}
+h1 b{font-weight:800}
+.lead{color:var(--muted);max-width:40ch;margin:18px 0 0;font-size:17px}
+.ctrl{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap;pointer-events:auto}
+.go{height:52px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;transition:transform .3s var(--spring)}
+.go:hover{transform:scale(1.05) rotate(-2deg)}.go:active{transform:scale(.96)}
+.sum{height:52px;display:inline-flex;align-items:center;padding:0 20px;border-radius:999px;background:var(--card);font:600 18px var(--disp);letter-spacing:-.03em;opacity:0;transform:translateX(-10px);transition:.5s var(--spring);white-space:nowrap}
+.sum.on{opacity:1;transform:none}
+.sum small{font:500 13px var(--text);color:var(--muted);margin-right:10px;letter-spacing:0}
+.tile{position:fixed;left:0;top:0;border-radius:calc(var(--s)*.2);color:var(--pi);padding:calc(var(--s)*.09);display:flex;flex-direction:column;justify-content:space-between;cursor:grab;will-change:transform;touch-action:none;z-index:2}
+.tile:active{cursor:grabbing}
+.tile b{font:600 clamp(11px,calc(var(--s)*.1),20px)/1.1 var(--disp);letter-spacing:-.02em}
+.tile span{font:500 clamp(13px,calc(var(--s)*.13),30px)/1 var(--disp);letter-spacing:-.04em;white-space:nowrap}
+.tile em{font-style:normal;font-size:clamp(11px,calc(var(--s)*.07),14px);opacity:.65}
+.tile.small b,.tile.small em,.tile.mid em{display:none}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:500;opacity:0;transform:translateY(16px);transition:.35s var(--spring);pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:none}
+@media(max-width:640px){.cta small{display:none}.lead{font-size:15px}.brand span{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top">
+ <header class="bar">
+  <div class="brand"><i></i><span>Kapelka</span></div>
+  <div class="pill lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="ru" aria-pressed="false">RU</button></div>
+  <button class="pill circle" id="snd" aria-label="Sound" aria-pressed="true"></button>
+  <button class="pill cta" id="cta"><span data-t="cta">Get Kapelka</span><small data-t="soon">soon</small></button>
+ </header>
+ <div class="head">
+  <h1 data-t="h1" data-html>Your month, <b>in pieces.</b></h1>
+  <p class="lead" data-t="lead">Throw them around. Kapelka puts every spend in its place with one tap.</p>
+  <div class="ctrl"><button class="go" id="go" data-t="order">Put in order</button><div class="sum" id="sum" aria-live="polite"></div></div>
+ </div>
+</div>
+<div id="tiles"></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const T={en:{cta:"Get Kapelka",soon:"soon",h1:"Your month, <b>in pieces.</b>",lead:"Throw them around. Kapelka puts every spend in its place with one tap.",order:"Put in order",shake:"Shake it up",month:"December",unit:"sum",toast:"Kapelka is almost ready. Coming soon.",ofm:"of the month"},
+ ru:{cta:"Скачать Kapelka",soon:"скоро",h1:"Ваш месяц <b>по кусочкам.</b>",lead:"Покидайте их. Kapelka разложит каждую трату по местам одним касанием.",order:"Разложить",shake:"Встряхнуть",month:"Декабрь",unit:"сум",toast:"Kapelka почти готова. Скоро.",ofm:"от месяца"}};
+const DATA=[["Home","Дом",2500000,"#ede3d6"],["Groceries","Продукты",1420000,"#fbefb3"],["Food","Еда",980000,"#ffdcc8"],["Cafe","Кафе",640000,"#ffd6e0"],["Transport","Транспорт",410000,"#cfe3ff"],["Sport","Спорт",300000,"#e3dcff"],["Gifts","Подарки",220000,"#ffd6e0"],["Health","Здоровье",180000,"#c9efd9"],["Phone","Связь",90000,"#cfe3ff"],["Books","Книги",60000,"#fbefb3"],["Other","Другое",40000,"#e6e6ea"]];
+const TOTAL=DATA.reduce((a,d)=>a+d[2],0);
+const $=s=>document.querySelector(s),root=document.documentElement,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const fmt=n=>Math.round(n).toLocaleString("ru-RU").replace(/ /g," ");
+let lang=store.get("kp-lang")||"en",ordered=false;
+
+/* sound: a soft knock, lower for bigger tiles */
+let ac=null,soundOn=store.get("kp-snd")!=="0",gesture=false,lastK=0;
+addEventListener("pointerdown",()=>gesture=true);addEventListener("keydown",()=>gesture=true);
+function knock(size,v){const now=performance.now();if(!soundOn||!gesture||now-lastK<40)return;lastK=now;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime,f=520-size*1.2;o.type="triangle";o.frequency.setValueAtTime(Math.max(110,f),t);o.frequency.exponentialRampToValueAtTime(Math.max(60,f*.5),t+.09);g.gain.setValueAtTime(Math.min(.14,v/9000),t);g.gain.exponentialRampToValueAtTime(.0001,t+.12);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.14)}catch(e){}}
+function chime(up){if(!soundOn||!gesture)return;try{ac=ac||new AudioContext();[0,1,2].forEach(i=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.07,f=(up?[523,659,784]:[784,659,523])[i];o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.32)})}catch(e){}}
+const sndIcon=()=>{$("#snd").innerHTML=soundOn?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';$("#snd").setAttribute("aria-pressed",soundOn)};
+$("#snd").onclick=()=>{soundOn=!soundOn;store.set("kp-snd",soundOn?"1":"0");sndIcon()};
+
+/* bodies */
+const box=$("#tiles");let B=[],W=innerWidth,H=innerHeight;
+function scale(){const area=W*H*(W<640?.21:.26);return Math.sqrt(area/DATA.reduce((a,d)=>a+d[2],0))}
+function build(){box.innerHTML="";const k=scale();B=DATA.map((d,i)=>{const s=Math.max(W<640?46:64,Math.sqrt(d[2])*k),el=document.createElement("div");
+ el.className="tile"+(s<92?" small":s<124?" mid":"");el.style.cssText=`width:${s}px;height:${s}px;background:${d[3]};--s:${s}px`;el.innerHTML=`<b></b><div><span>${s<92?fmt(d[2]/1000)+"k":fmt(d[2])}</span><br><em></em></div>`;
+ box.append(el);const b={el,d,w:s,h:s,x:W*(.1+((i*0.618)%1)*.8),y:-s-i*140,vx:(Math.random()-.5)*200,vy:0,rot:(Math.random()-.5)*20,drag:false,tx:0,ty:0};bind(b);return b});label()}
+function label(){B.forEach(b=>{b.el.querySelector("b").textContent=lang==="ru"?b.d[1]:b.d[0];b.el.querySelector("em").textContent=Math.round(b.d[2]/TOTAL*100)+"% "+T[lang].ofm})}
+
+/* simple box physics: gravity, walls, pairwise push along the shallow axis */
+const G=2600,REST=.18,FR=.86;let sleeping=0;
+function step(dt){if(ordered)return;
+ B.forEach(b=>{if(b.drag)return;b.vy+=G*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;
+  const hw=b.w/2,hh=b.h/2;
+  if(b.y+hh>H){if(b.vy>220)knock(b.w,b.vy);b.y=H-hh;b.vy*=-REST;b.vx*=FR}
+  if(b.x-hw<0){b.x=hw;b.vx*=-.4}if(b.x+hw>W){b.x=W-hw;b.vx*=-.4}});
+ for(let it=0;it<4;it++)for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],c=B[j],dx=c.x-a.x,dy=c.y-a.y,px=(a.w+c.w)/2-Math.abs(dx),py=(a.h+c.h)/2-Math.abs(dy);
+  if(px<=0||py<=0)continue;const ma=a.drag?0:1/(a.w*a.h),mc=c.drag?0:1/(c.w*c.h),mt=ma+mc;if(!mt)continue;
+  if(px<py){const s=Math.sign(dx)||1;a.x-=s*px*ma/mt;c.x+=s*px*mc/mt;const rv=c.vx-a.vx;if(rv*s<0){const jv=-(1+REST)*rv/mt;a.vx-=jv*ma;c.vx+=jv*mc}}
+  else{const s=Math.sign(dy)||1;a.y-=s*py*ma/mt;c.y+=s*py*mc/mt;const rv=c.vy-a.vy;if(rv*s<0){if(it===0&&Math.abs(rv)>260)knock((a.w+c.w)/2,Math.abs(rv));const jv=-(1+REST)*rv/mt;a.vy-=jv*ma;c.vy+=jv*mc;const tv=c.vx-a.vx;a.vx+=tv*.12*ma/mt*2;c.vx-=tv*.12*mc/mt*2}}}}
+function paint(){B.forEach(b=>{const tr=Math.max(-14,Math.min(14,b.vx*.012));b.rot+=(tr-b.rot)*.15;b.el.style.transform=`translate(${b.x-b.w/2}px,${b.y-b.h/2}px) rotate(${b.rot}deg)`})}
+let last=performance.now();
+function frame(now){const dt=Math.min(.03,(now-last)/1000)/2;last=now;step(dt);step(dt);paint();requestAnimationFrame(frame)}
+
+/* drag and throw */
+function bind(b){let hist=[];
+ b.el.addEventListener("pointerdown",e=>{if(ordered)release();b.drag=true;b.el.setPointerCapture(e.pointerId);b.ox=e.clientX-b.x;b.oy=e.clientY-b.y;hist=[[e.clientX,e.clientY,performance.now()]];b.el.style.zIndex=3;b.vx=b.vy=0});
+ b.el.addEventListener("pointermove",e=>{if(!b.drag)return;b.x=e.clientX-b.ox;b.y=e.clientY-b.oy;hist.push([e.clientX,e.clientY,performance.now()]);if(hist.length>5)hist.shift();const f=hist[0],l=hist[hist.length-1],dt=Math.max(16,l[2]-f[2])/1000;b.vx=(l[0]-f[0])/dt});
+ const up=()=>{if(!b.drag)return;b.drag=false;b.el.style.zIndex=2;const f=hist[0],l=hist[hist.length-1],dt=Math.max(16,l[2]-f[2])/1000;b.vx=Math.max(-3000,Math.min(3000,(l[0]-f[0])/dt));b.vy=Math.max(-3000,Math.min(3000,(l[1]-f[1])/dt))};
+ b.el.addEventListener("pointerup",up);b.el.addEventListener("pointercancel",up)}
+
+/* order: shelf-pack into a bento grid along the floor */
+function order(){ordered=true;chime(true);const gap=10,pad=Math.max(16,W*.04),maxW=Math.min(W-pad*2,1100);let rows=[],row=[],rw=0;
+ [...B].sort((a,c)=>c.w-a.w).forEach(b=>{if(rw+b.w>maxW&&row.length){rows.push(row);row=[];rw=0}row.push(b);rw+=b.w+gap});if(row.length)rows.push(row);
+ let y=H-pad;rows.forEach(r=>{const rh=Math.max(...r.map(b=>b.h)),tw=r.reduce((a,b)=>a+b.w+gap,-gap);let x=W-pad-tw;r.forEach(b=>{b.tx=x+b.w/2;b.ty=y-b.h/2;x+=b.w+gap});y-=rh+gap});
+ B.forEach((b,i)=>{const fx=b.x,fy=b.y,fr=b.rot;b.x=b.tx;b.y=b.ty;b.rot=0;b.vx=b.vy=0;b.el.animate([{transform:`translate(${fx-b.w/2}px,${fy-b.h/2}px) rotate(${fr}deg)`},{transform:`translate(${b.tx-b.w/2}px,${b.ty-b.h/2}px) rotate(0deg)`}],{duration:reduce?1:700,delay:reduce?0:i*35,easing:"cubic-bezier(.34,1.4,.64,1)",fill:"backwards"})});
+ $("#sum").innerHTML=`<small>${T[lang].month}</small>−${fmt(TOTAL)} ${T[lang].unit}`;$("#sum").classList.add("on");$("#go").textContent=T[lang].shake}
+function release(){ordered=false;$("#sum").classList.remove("on");$("#go").textContent=T[lang].order}
+function shake(){release();chime(false);B.forEach(b=>{b.vy=-900-Math.random()*900;b.vx=(Math.random()-.5)*1400})}
+$("#go").onclick=()=>ordered?shake():order();
+
+/* i18n + cta */
+function setLang(l){lang=l;store.set("kp-lang",l);root.lang=l;document.querySelectorAll("[data-t]").forEach(n=>{const v=T[l][n.dataset.t];n.hasAttribute("data-html")?n.innerHTML=v:n.textContent=v});
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));if(ordered){$("#go").textContent=T[l].shake;$("#sum").innerHTML=`<small>${T[l].month}</small>−${fmt(TOTAL)} ${T[l].unit}`}label()}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+const toast=$("#toast");$("#cta").onclick=()=>{toast.textContent=T[lang].toast;toast.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>toast.classList.remove("on"),2400)};
+addEventListener("resize",()=>{W=innerWidth;H=innerHeight;if(ordered)order()});
+
+sndIcon();build();setLang(lang);
+if(reduce){order()}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
