@@ -11,6 +11,7 @@ Open `index.html` in a browser (no build step). Three directions:
 | `prototypes/mix/` | **Chosen**: B + A. Glass input over a WebGL drop; words fly into tiles, digits become drops that fill the pool | Unbounded + Onest |
 | `prototypes/phrase/` | B · Phrase → record: a giant input; letters fly into pastel category tiles, digits roll into the balance | Unbounded + Onest |
 | `prototypes/receipt/` | D · Endless receipt: scrolling prints a receipt, a stamp lands on the total, crumple it into a tile | Martian Mono (variable width) |
+| `prototypes/silence/` | G · Silence: full-screen slides, one thin phrase each, exact micro-motions | Manrope |
 | `prototypes/drop/` | A · Drop: a WebGL liquid drop follows the cursor, taps drip spends into a rising pool | Commissioner (flare axis) |
 
 Shared rules: English by default plus Russian (remembered in `localStorage`), sound on interactions with a
