@@ -81,6 +81,7 @@ h1 b{font-weight:800}
 .odo{font:600 clamp(28px,3.4vw,44px)/1 var(--disp);letter-spacing:-.04em;display:inline-flex;white-space:nowrap;height:1em;overflow:hidden}
 .odo .col{display:inline-flex;flex-direction:column;text-align:center;align-items:center;font-variant-numeric:tabular-nums;transition:transform .9s var(--spring)}
 .odo .col span,.odo .fix{height:1em;line-height:1em}
+.odo .off{width:0;opacity:0;overflow:hidden}
 .odo .unit{font-size:.45em;align-self:flex-end;margin-left:.35em;color:var(--muted);font-weight:500;line-height:1.6}
 .fly{position:fixed;left:0;top:0;pointer-events:none;z-index:50;font:500 var(--fs,48px)/1 var(--disp);letter-spacing:-.045em;color:var(--ink);will-change:transform,opacity}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -166,11 +167,12 @@ $("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b
 
 /* ---------- odometer ---------- */
 const fmt=n=>Math.round(n).toLocaleString("ru-RU").replace(/ /g," ");
-function renderOdo(n){const s=fmt(n),old=odo.querySelectorAll(".col").length;
- if(odo.dataset.len!=s.length){odo.innerHTML=[...s].map(ch=>/\d/.test(ch)?`<span class="col">${"0123456789".split("").map(d=>`<span>${d}</span>`).join("")}</span>`:`<span class="fix">${ch===" "?" ":ch}</span>`).join("")+`<span class="unit">${T[lang].unit}</span>`;odo.dataset.len=s.length;odo.offsetWidth}
- odo.querySelector(".unit").textContent=T[lang].unit;
- const cols=odo.querySelectorAll(".col");let i=0;[...s].forEach(ch=>{if(/\d/.test(ch)){cols[i].style.transform=`translateY(${-ch}em)`;cols[i].style.transitionDelay=`${i*40}ms`;i++}});
- odo.setAttribute("aria-label",s+" "+T[lang].unit)}
+const ODO_N=10;
+function renderOdo(n){const s=String(Math.round(Math.max(0,n)));
+ if(!odo.dataset.built){let h="";for(let i=ODO_N-1;i>=0;i--){h+=`<span class="col" data-p="${i}">${"0123456789".split("").map(d=>`<span>${d}</span>`).join("")}</span>`;if(i%3===0&&i>0)h+=`<span class="fix sep" data-p="${i}">\u2009</span>`}odo.innerHTML=h+'<span class="unit"></span>';odo.dataset.built=1}
+ odo.querySelectorAll(".col").forEach(c=>{const p=+c.dataset.p,d=p<s.length?+s[s.length-1-p]:0;c.style.transform=`translateY(${-d}em)`;c.classList.toggle("off",p>=s.length&&p>0)});
+ odo.querySelectorAll(".sep").forEach(c=>c.classList.toggle("off",+c.dataset.p>=s.length));
+ odo.querySelector(".unit").textContent=T[lang].unit;odo.setAttribute("aria-label",fmt(n)+" "+T[lang].unit)}
 
 /* ---------- parsing ---------- */
 const MULT={k:1e3,"к":1e3,"тыс":1e3,m:1e6,mln:1e6,"млн":1e6};
@@ -185,10 +187,10 @@ function parse(text){const out=[],re=/([^\d]*?)\s*(\d+(?:[.,]\d+)?)\s*(k|к|ты
 const syncSend=()=>send.disabled=!parse(input.textContent).length;
 input.addEventListener("input",()=>{stopDemo();syncSend();tick()});
 input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();submit()}});
-input.addEventListener("focus",stopDemo);
+input.addEventListener("focus",()=>{if(demo){stopDemo();input.textContent="";syncSend()}});
 send.onclick=()=>submit();
-function typeOut(text,done){busy=true;input.textContent="";let i=0;root.classList.add("speaking");
- (function step(){if(i<text.length){input.textContent+=text[i++];syncSend();tick();setTimeout(step,reduce?0:45+Math.random()*55)}else{root.classList.remove("speaking");busy=false;setTimeout(done,reduce?0:420)}})()}
+let typeId=0;function typeOut(text,done){const id=++typeId;input.textContent="";let i=0;root.classList.add("speaking");
+ (function step(){if(id!==typeId)return;if(i<text.length){input.textContent+=text[i++];syncSend();tick();setTimeout(step,reduce?0:45+Math.random()*55)}else{root.classList.remove("speaking");setTimeout(()=>{if(id===typeId)done()},reduce?0:420)}})()}
 
 function submit(){const text=input.textContent.trim(),recs=parse(text);
  if(!recs.length){field.animate([{transform:"translateX(0)"},{transform:"translateX(-10px)"},{transform:"translateX(8px)"},{transform:"translateX(0)"}],{duration:300});return}
@@ -214,7 +216,7 @@ function submit(){const text=input.textContent.trim(),recs=parse(text);
 
 function makeTile(r){const c=CATS[r.ci],t=document.createElement("div");t.className="tile";t.dataset.ci=r.ci;t.style.background=`var(${c?c.c:"--mist"})`;t.style.visibility="hidden";
  const sign=c&&c.inc?"+":"−";
- t.innerHTML=`<div class="cat"><b></b>${c?"":'<span class="q" title="?">?</span>'}</div><div><div class="sum">${sign}${fmt(r.amt)}</div><div class="note"></div></div>`;
+ t.innerHTML=`<div class="cat"><b></b>${c?"":'<span class="q" title="?">?</span>'}</div><div><div class="sum"${fmt(r.amt).length>8?' style="font-size:16px"':""}>${sign}${fmt(r.amt)}</div><div class="note"></div></div>`;
  t.querySelector("b").textContent=c?c[lang]:T[lang].other;t.querySelector(".note").textContent=r.words;
  // FLIP existing tiles
  const olds=[...ledger.children],first=olds.map(o=>o.getBoundingClientRect().left);
@@ -226,7 +228,7 @@ function makeTile(r){const c=CATS[r.ci],t=document.createElement("div");t.classN
  return t}
 
 /* ---------- demo loop until the visitor takes over ---------- */
-let demoTimer;function stopDemo(){if(!demo)return;demo=false;clearTimeout(demoTimer)}
+let demoTimer;function stopDemo(){if(!demo)return;demo=false;clearTimeout(demoTimer);typeId++;root.classList.remove("speaking")}
 function runDemo(n){if(!demo)return;typeOut(T[lang].ex[n%T[lang].ex.length],()=>{if(!demo)return;submit();demoTimer=setTimeout(()=>runDemo(n+1),2600)})}
 
 /* ---------- CTA + magnetic buttons ---------- */
