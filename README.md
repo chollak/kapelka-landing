@@ -1,0 +1,26 @@
+# kapelka-landing
+
+Landing page for Kapelka (Telegram bot, Mini App, iOS). Hosting target: GitHub Pages.
+
+## Now: hero prototypes
+
+Open `index.html` in a browser (no build step). Three directions:
+
+| Folder | Idea | Type |
+|---|---|---|
+| `prototypes/phrase/` | B · Phrase → record: a giant input; letters fly into pastel category tiles, digits roll into the balance | Unbounded + Onest |
+| `prototypes/receipt/` | D · Endless receipt: scrolling prints a receipt, a stamp lands on the total, crumple it into a tile | Martian Mono (variable width) |
+| `prototypes/drop/` | A · Drop: a WebGL liquid drop follows the cursor, taps drip spends into a rising pool | Commissioner (flare axis) |
+
+Shared rules: English by default plus Russian (remembered in `localStorage`), sound on interactions with a
+switch (plays only after the first tap or key), “Get Kapelka · soon” stub button, light and dark themes,
+`prefers-reduced-motion` respected, no libraries.
+
+To view on a phone on the same Wi‑Fi: `npx serve .` (or `python3 -m http.server`) and open the shown address.
+
+## Next
+
+1. Pick a direction (or a mix).
+2. Structure and copy for the whole page, EN/RU.
+3. Build the page: animations, adaptive from 390px, performance budget (Lighthouse 95+).
+4. Publish on GitHub Pages, add privacy-friendly analytics.

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapelka · Phrase</title>
+<meta name="claude:search" content="Prototype hero of the Kapelka landing page. A giant text field where the visitor types a spending phrase like coffee 25k; the letters fly apart into pastel category tiles and the digits roll into a balance counter. English and Russian, sound toggle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@300..900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: playful, confident, quick — like a friend who does your bookkeeping in one breath.
+IDEA: the page is the product's input field; a sentence turns into records in front of you.
+PICTURE: a giant field; words fly into pastel tiles, digits roll into the balance.
+COLOUR and TYPE: product neutrals, pastel tiles only as fields, ink text; Unbounded display, Onest text.
+LAYOUT: bar, headline, giant field, examples, ledger of tiles + balance; stacks on phones.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f3f5,#111214);--card:light-dark(#fff,#1b1c1f);--track:light-dark(#e7e7ec,#26272b);
+--ink:light-dark(#141416,#f4f4f6);--muted:light-dark(#5d5d66,#a3a3ad);--pi:#141416;
+--rose:#ffd6e0;--sky:#cfe3ff;--peach:#ffdcc8;--butter:#fbefb3;--mint:#c9efd9;--lilac:#e3dcff;--sand:#ede3d6;--mist:#e6e6ea;
+--disp:"Unbounded",system-ui,sans-serif;--text:"Onest",system-ui,sans-serif;--spring:cubic-bezier(.34,1.56,.64,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(16px,2.4vw,32px) max(4vw,16px)}
+/* bar */
+.bar{display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font:600 18px/1 var(--disp);letter-spacing:-.02em;margin-right:auto;text-decoration:none;color:inherit}
+.mark{width:44px;height:44px;border-radius:14px;background:var(--pi);display:grid;place-items:center}
+:root[data-theme=dark] .mark{background:#26272b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .mark{background:#26272b}}
+.mark svg{width:30px;height:30px}
+.mark rect{fill:#fff;transform-box:fill-box;transform-origin:center;animation:talk 1.6s ease-in-out infinite;animation-play-state:paused}
+.speaking .mark rect{animation-play-state:running}
+@keyframes talk{50%{transform:scaleY(.45)}}
+.pill{height:44px;padding:0 18px;border-radius:999px;background:var(--track);display:inline-flex;align-items:center;gap:8px;font-weight:500;white-space:nowrap;transition:transform .25s var(--spring),background .2s}
+.pill:hover{transform:translateY(-2px)}
+.circle{width:44px;padding:0;justify-content:center}
+.lang{padding:4px;gap:0}
+.lang button{height:36px;padding:0 12px;border-radius:999px;font-weight:600;font-size:14px;color:var(--muted)}
+.lang button[aria-pressed=true]{background:var(--card);color:var(--ink)}
+.cta{background:var(--ink);color:var(--bg);position:relative}
+.cta .soon{font-size:12px;opacity:.7;font-weight:500}
+.cta .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);animation:blink 1.8s infinite}
+@keyframes blink{50%{opacity:.25}}
+/* stage */
+.stage{display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,32px);padding-block:clamp(24px,5vh,56px)}
+h1{font:400 clamp(28px,4.2vw,56px)/1.05 var(--disp);letter-spacing:-.035em;margin:0;max-width:18ch;text-wrap:balance}
+h1 b{font-weight:800}
+.lead{color:var(--muted);font-size:17px;max-width:46ch;margin:0}
+.field{position:relative;background:var(--card);border-radius:clamp(28px,4vw,48px);padding:clamp(18px,2.6vw,34px) clamp(22px,3vw,44px);display:flex;align-items:center;gap:16px;min-height:clamp(96px,14vw,170px);transition:transform .4s var(--spring)}
+.field.kick{transform:scale(.985)}
+.input{flex:1;font:500 clamp(34px,6.6vw,104px)/1.08 var(--disp);letter-spacing:-.045em;outline:none;caret-color:var(--ink);word-break:break-word;min-height:1.08em}
+.input:empty::before{content:attr(data-ph);color:var(--muted);opacity:.45}
+.input span{display:inline-block;white-space:pre}
+.send{flex:none;width:clamp(56px,6vw,84px);height:clamp(56px,6vw,84px);border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;transition:transform .3s var(--spring),opacity .2s}
+.send:hover{transform:scale(1.08) rotate(-8deg)}
+.send:disabled{opacity:.25;transform:none;cursor:default}
+.send svg{width:42%;height:42%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:44px;padding:0 16px;border-radius:999px;background:var(--track);font-weight:500;transition:transform .25s var(--spring)}
+.chip:hover{transform:translateY(-3px) rotate(-1.5deg)}
+.chip:active{transform:scale(.95)}
+/* ledger */
+.foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.ledger{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:14px 4px 6px;margin:-14px -4px -6px;perspective:700px}
+.ledger::-webkit-scrollbar{display:none}
+.tile{flex:none;width:168px;height:132px;border-radius:26px;padding:16px;color:var(--pi);display:flex;flex-direction:column;justify-content:space-between;transform-style:preserve-3d;transition:transform .25s ease-out;will-change:transform}
+.tile .cat{font:600 15px/1.1 var(--disp);letter-spacing:-.02em;display:flex;gap:6px;align-items:center}
+.tile .q{width:22px;height:22px;border-radius:50%;background:rgba(20,20,22,.12);display:grid;place-items:center;font:700 12px var(--text)}
+.tile .sum{font:500 22px/1 var(--disp);letter-spacing:-.04em;white-space:nowrap}
+.tile .note{font-size:13px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{height:132px;display:flex;align-items:center;color:var(--muted);font-size:15px}
+.bal{text-align:right}
+.bal small{display:block;color:var(--muted);font-size:13px;margin-bottom:4px}
+.odo{font:600 clamp(28px,3.4vw,44px)/1 var(--disp);letter-spacing:-.04em;display:inline-flex;white-space:nowrap;height:1em;overflow:hidden}
+.odo .col{display:inline-flex;flex-direction:column;transition:transform .9s var(--spring)}
+.odo .col span,.odo .fix{height:1em;line-height:1em}
+.odo .unit{font-size:.45em;align-self:flex-end;margin-left:.35em;color:var(--muted);font-weight:500;line-height:1.6}
+.fly{position:fixed;left:0;top:0;pointer-events:none;z-index:50;font:500 var(--fs,48px)/1 var(--disp);letter-spacing:-.045em;color:var(--ink);will-change:transform,opacity}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:500;opacity:0;transform:translateY(20px);transition:.35s var(--spring);pointer-events:none;z-index:60}
+.toast.on{opacity:1;transform:none}
+@media(max-width:700px){
+ .foot{grid-template-columns:1fr}.bal{text-align:left;order:-1}
+ .cta .soon,.brand>span:last-child{display:none}
+ .tile{width:140px;height:116px;border-radius:22px}.empty{height:116px}
+ .field{flex-direction:column;align-items:stretch}.send{align-self:flex-end;margin-top:-8px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+ <header class="bar">
+  <a class="brand" href="#" aria-label="Kapelka">
+   <span class="mark"><svg viewBox="0 0 77 40" aria-hidden="true"><g><rect x="1.2" y="10.56" width="5.2" height="16.87" rx="2.6"/><rect x="8.8" y="3.03" width="5.2" height="31.94" rx="2.6" style="animation-delay:-.2s"/><rect x="16.4" y="1.01" width="5.2" height="35.97" rx="2.6" style="animation-delay:-.4s"/><rect x="24" y="2.13" width="5.2" height="33.75" rx="2.6" style="animation-delay:-.6s"/><rect x="31.6" y="6.03" width="5.2" height="25.93" rx="2.6" style="animation-delay:-.8s"/><rect x="39.2" y="12.42" width="5.2" height="13.16" rx="2.6" style="animation-delay:-1s"/><rect x="46.8" y="16.4" width="5.2" height="5.2" rx="2.6"/><rect x="54.4" y="12.46" width="5.2" height="13.09" rx="2.6" style="animation-delay:-.3s"/><rect x="62" y="9.51" width="5.2" height="18.98" rx="2.6" style="animation-delay:-.5s"/><rect x="69.6" y="12.72" width="5.2" height="12.57" rx="2.6" style="animation-delay:-.7s"/></g></svg></span>
+   <span>Kapelka</span>
+  </a>
+  <div class="pill lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="ru" aria-pressed="false">RU</button></div>
+  <button class="pill circle" id="snd" aria-pressed="true" aria-label="Sound"></button>
+  <button class="pill cta" id="cta"><span class="dot"></span><span data-t="cta">Get Kapelka</span><span class="soon" data-t="soon">soon</span></button>
+ </header>
+
+ <main class="stage">
+  <h1 data-t="h1" data-html>Money notes, <b>as fast as a text.</b></h1>
+  <p class="lead" data-t="lead">Type what you spent the way you'd tell a friend. Kapelka sorts it into categories and keeps the balance.</p>
+  <div class="field" id="field">
+   <div class="input" id="input" contenteditable="plaintext-only" role="textbox" aria-label="Phrase" spellcheck="false" data-ph="coffee 25k"></div>
+   <button class="send" id="send" aria-label="Record" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  </div>
+  <div class="chips" id="chips"></div>
+ </main>
+
+ <footer class="foot">
+  <div class="ledger" id="ledger" aria-live="polite"><div class="empty" data-t="empty">Your records land here.</div></div>
+  <div class="bal"><small data-t="bal">Spent this month</small><span class="odo" id="odo" aria-live="polite"></span></div>
+ </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const T={
+ en:{cta:"Get Kapelka",soon:"soon",h1:"Money notes, <b>as fast as a text.</b>",lead:"Type what you spent the way you'd tell a friend. Kapelka sorts it into categories and keeps the balance.",empty:"Your records land here.",bal:"Spent this month",ph:"coffee 25k",unit:"sum",toast:"Kapelka is almost ready. Coming soon.",other:"Other",
+  ex:["coffee 25k","taxi 40k lunch 60k","groceries 180k","salary 9m","gym 300k flowers 120k"]},
+ ru:{cta:"Скачать Kapelka",soon:"скоро",h1:"Учёт денег <b>быстрее сообщения.</b>",lead:"Напишите, на что потратили, как написали бы другу. Kapelka разложит по категориям и посчитает баланс.",empty:"Здесь появятся записи.",bal:"Потрачено за месяц",ph:"кофе 25к",unit:"сум",toast:"Kapelka почти готова. Скоро.",other:"Другое",
+  ex:["кофе 25к","такси 40к обед 60к","продукты 180к","зарплата 9 млн","зал 300к цветы 120к"]}};
+const CATS=[
+ {k:["coffee","cafe","latte","кофе","кафе","капучино","латте"],en:"Cafe",ru:"Кафе",c:"--rose"},
+ {k:["taxi","uber","yandex","bus","такси","автобус","метро"],en:"Transport",ru:"Транспорт",c:"--sky"},
+ {k:["lunch","dinner","food","обед","ужин","еда","завтрак"],en:"Food",ru:"Еда",c:"--peach"},
+ {k:["groceries","market","продукты","базар","магазин"],en:"Groceries",ru:"Продукты",c:"--butter"},
+ {k:["salary","bonus","зарплата","зп","премия"],en:"Salary",ru:"Зарплата",c:"--mint",inc:1},
+ {k:["gym","sport","зал","спорт","фитнес"],en:"Sport",ru:"Спорт",c:"--lilac"},
+ {k:["rent","home","аренда","квартира","дом"],en:"Home",ru:"Дом",c:"--sand"}];
+const $=s=>document.querySelector(s),root=document.documentElement;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=store.get("kp-lang")||"en",spent=0,demo=true,busy=false;
+const input=$("#input"),_=(()=>{const n=document.getElementById("input");if(n.contentEditable!=="plaintext-only")n.contentEditable="true"})(),send=$("#send"),ledger=$("#ledger"),odo=$("#odo"),field=$("#field");
+
+/* ---------- sound: tiny synth, plays only after a gesture ---------- */
+let ac=null,soundOn=store.get("kp-snd")!=="0",gesture=false;
+function tone(f1,f2,dur,type,vol){if(!soundOn||!gesture)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type||"sine";o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.06,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur+.02)}catch(e){}}
+const tick=()=>tone(1900+Math.random()*500,1200,.035,"triangle",.025),pop=i=>tone(520+i*90,980+i*90,.16,"sine",.07),whoosh=()=>tone(220,90,.25,"sine",.03);
+const sndIcon=()=>{$("#snd").innerHTML=soundOn?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';$("#snd").setAttribute("aria-pressed",soundOn)};
+$("#snd").onclick=()=>{soundOn=!soundOn;store.set("kp-snd",soundOn?"1":"0");sndIcon();tick()};
+addEventListener("pointerdown",()=>gesture=true,{once:false});addEventListener("keydown",()=>gesture=true);
+
+/* ---------- i18n ---------- */
+function setLang(l){lang=l;store.set("kp-lang",l);root.lang=l;
+ document.querySelectorAll("[data-t]").forEach(n=>{const v=T[l][n.dataset.t];n.hasAttribute("data-html")?n.innerHTML=v:n.textContent=v});
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
+ input.dataset.ph=T[l].ph;
+ $("#chips").innerHTML=T[l].ex.map(e=>`<button class="chip">${e}</button>`).join("");
+ document.querySelectorAll(".tile").forEach(t=>{const c=CATS[t.dataset.ci];t.querySelector(".cat b").textContent=c?c[l]:T[l].other});
+ renderOdo(spent)}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{setLang(b.dataset.lang);tick()});
+$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;stopDemo();typeOut(b.textContent,()=>submit())});
+
+/* ---------- odometer ---------- */
+const fmt=n=>Math.round(n).toLocaleString("ru-RU").replace(/ /g," ");
+function renderOdo(n){const s=fmt(n),old=odo.querySelectorAll(".col").length;
+ if(odo.dataset.len!=s.length){odo.innerHTML=[...s].map(ch=>/\d/.test(ch)?`<span class="col">${"0123456789".split("").map(d=>`<span>${d}</span>`).join("")}</span>`:`<span class="fix">${ch===" "?" ":ch}</span>`).join("")+`<span class="unit">${T[lang].unit}</span>`;odo.dataset.len=s.length;odo.offsetWidth}
+ odo.querySelector(".unit").textContent=T[lang].unit;
+ const cols=odo.querySelectorAll(".col");let i=0;[...s].forEach(ch=>{if(/\d/.test(ch)){cols[i].style.transform=`translateY(${-ch}em)`;cols[i].style.transitionDelay=`${i*40}ms`;i++}});
+ odo.setAttribute("aria-label",s+" "+T[lang].unit)}
+
+/* ---------- parsing ---------- */
+const MULT={k:1e3,"к":1e3,"тыс":1e3,m:1e6,mln:1e6,"млн":1e6};
+function parse(text){const out=[],re=/([^\d]*?)\s*(\d+(?:[.,]\d+)?)\s*(k|к|тыс|mln|млн|m)?(?=\s|$)/giu;let m;
+ while((m=re.exec(text))){const words=m[1].trim().toLowerCase();if(!words)continue;
+  const amt=parseFloat(m[2].replace(",","."))*(MULT[(m[3]||"").toLowerCase()]||1);
+  const ci=CATS.findIndex(c=>c.k.some(k=>words.split(/\s+/).includes(k)));
+  out.push({words,amt,ci,start:m.index,end:m.index+m[0].length})}
+ return out}
+
+/* ---------- field ---------- */
+const syncSend=()=>send.disabled=!parse(input.textContent).length;
+input.addEventListener("input",()=>{stopDemo();syncSend();tick()});
+input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();submit()}});
+input.addEventListener("focus",stopDemo);
+send.onclick=()=>submit();
+function typeOut(text,done){busy=true;input.textContent="";let i=0;root.classList.add("speaking");
+ (function step(){if(i<text.length){input.textContent+=text[i++];syncSend();tick();setTimeout(step,reduce?0:45+Math.random()*55)}else{root.classList.remove("speaking");busy=false;setTimeout(done,reduce?0:420)}})()}
+
+function submit(){const text=input.textContent.trim(),recs=parse(text);
+ if(!recs.length){field.animate([{transform:"translateX(0)"},{transform:"translateX(-10px)"},{transform:"translateX(8px)"},{transform:"translateX(0)"}],{duration:300});return}
+ field.classList.add("kick");setTimeout(()=>field.classList.remove("kick"),160);whoosh();
+ // wrap each char in a span to measure it
+ input.innerHTML=[...text].map((ch,i)=>`<span data-i="${i}">${ch===" "?" ":ch.replace(/[<&]/g,c=>c==="<"?"&lt;":"&amp;")}</span>`).join("");
+ const spans=[...input.children],fs=getComputedStyle(input).fontSize;
+ ledger.querySelector(".empty")?.remove();
+ const tiles=recs.map(r=>makeTile(r));
+ const odoBox=odo.getBoundingClientRect();
+ spans.forEach((sp,i)=>{const ch=sp.textContent;if(!ch.trim())return;
+  const r=sp.getBoundingClientRect(),rec=recs.findIndex(x=>i>=x.start&&i<x.end+1);
+  const isNum=/[\d.,]/.test(ch)||(i>0&&/\d/.test(text[i-1])&&/[kкмm]/i.test(ch));
+  const tgt=isNum?odoBox:tiles[Math.max(0,rec)].getBoundingClientRect();
+  if(reduce)return;
+  const f=document.createElement("span");f.className="fly";f.textContent=ch;f.style.setProperty("--fs",fs);document.body.append(f);
+  const x0=r.left,y0=r.top,x1=tgt.left+tgt.width*(isNum?.5:.3),y1=tgt.top+tgt.height*.4,mx=(x0+x1)/2+(Math.random()-.5)*160,my=Math.min(y0,y1)-80-Math.random()*120,rot=(Math.random()-.5)*140;
+  f.animate([{transform:`translate(${x0}px,${y0}px)`,opacity:1},{transform:`translate(${mx}px,${my}px) rotate(${rot/2}deg) scale(.9)`,opacity:1,offset:.45},{transform:`translate(${x1}px,${y1}px) rotate(${rot}deg) scale(.2)`,opacity:0}],{duration:720+Math.random()*260,delay:i*14,easing:"cubic-bezier(.5,0,.3,1)",fill:"forwards"}).onfinish=()=>f.remove()});
+ input.textContent="";syncSend();
+ tiles.forEach((t,i)=>setTimeout(()=>{t.style.visibility="visible";
+  t.animate([{transform:"scale(.4) rotate(-8deg)",opacity:0},{transform:"scale(1.06) rotate(2deg)",opacity:1,offset:.6},{transform:"none"}],{duration:reduce?1:620,easing:"cubic-bezier(.34,1.56,.64,1)"});pop(i)},reduce?0:640+i*120));
+ setTimeout(()=>{recs.forEach(r=>{if(!(CATS[r.ci]?.inc))spent+=r.amt});renderOdo(spent)},reduce?0:760)}
+
+function makeTile(r){const c=CATS[r.ci],t=document.createElement("div");t.className="tile";t.dataset.ci=r.ci;t.style.background=`var(${c?c.c:"--mist"})`;t.style.visibility="hidden";
+ const sign=c&&c.inc?"+":"−";
+ t.innerHTML=`<div class="cat"><b></b>${c?"":'<span class="q" title="?">?</span>'}</div><div><div class="sum">${sign}${fmt(r.amt)}</div><div class="note"></div></div>`;
+ t.querySelector("b").textContent=c?c[lang]:T[lang].other;t.querySelector(".note").textContent=r.words;
+ // FLIP existing tiles
+ const olds=[...ledger.children],first=olds.map(o=>o.getBoundingClientRect().left);
+ ledger.prepend(t);ledger.scrollLeft=0;
+ olds.forEach((o,i)=>{const dx=first[i]-o.getBoundingClientRect().left;if(dx&&!reduce)o.animate([{transform:`translateX(${dx}px)`},{transform:"none"}],{duration:520,easing:"cubic-bezier(.34,1.3,.64,1)"})});
+ [...ledger.children].slice(14).forEach(o=>o.remove());
+ t.addEventListener("pointermove",e=>{if(reduce)return;const b=t.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;t.style.transform=`rotateY(${x*18}deg) rotateX(${-y*18}deg) translateZ(10px)`});
+ t.addEventListener("pointerleave",()=>t.style.transform="");
+ return t}
+
+/* ---------- demo loop until the visitor takes over ---------- */
+let demoTimer;function stopDemo(){if(!demo)return;demo=false;clearTimeout(demoTimer)}
+function runDemo(n){if(!demo)return;typeOut(T[lang].ex[n%T[lang].ex.length],()=>{if(!demo)return;submit();demoTimer=setTimeout(()=>runDemo(n+1),2600)})}
+
+/* ---------- CTA + magnetic buttons ---------- */
+const toast=$("#toast");$("#cta").onclick=()=>{toast.textContent=T[lang].toast;toast.classList.add("on");pop(2);clearTimeout(toast.t);toast.t=setTimeout(()=>toast.classList.remove("on"),2400)};
+if(!reduce&&matchMedia("(hover:hover)").matches)document.querySelectorAll(".send,.cta").forEach(b=>{b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.18}px ${(e.clientY-r.top-r.height/2)*.25}px`});b.addEventListener("pointerleave",()=>b.style.translate="")});
+
+sndIcon();setLang(lang);renderOdo(0);
+document.fonts.ready.then(()=>setTimeout(()=>runDemo(0),700));
+}
+</script>
+</body>
+</html>

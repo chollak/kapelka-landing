@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapelka · Receipt</title>
+<meta name="claude:search" content="Prototype hero of the Kapelka landing page. Scrolling prints a thermal receipt line by line out of a slot, a red stamp marks it recorded, and at the end the visitor crumples the receipt into a neat pastel tile. Monospace type, one red accent, English and Russian, sound toggle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,300..800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: dry, witty, tactile — the receipt you never have to keep again.
+IDEA: the page is a thermal printer; scrolling feeds paper.
+PICTURE: a receipt rising from a slot, stamped, then crumpled into a Kapelka tile.
+COLOUR and TYPE: warm grey desk, paper white, ink black, one stamp red; Martian Mono at every width.
+LAYOUT: headline left, printer right; on phones headline on top, printer below.
+*/
+:root{color-scheme:light dark;
+--desk:light-dark(#dedcd5,#161618);--paper:light-dark(#fcfbf7,#ebe9e2);--ink:light-dark(#141416,#f1f0ec);--pink:#141416;--muted:light-dark(#5b5a55,#a7a6a0);
+--red:#e8412a;--slot:light-dark(#141416,#050506);--mint:#c9efd9;--mono:"Martian Mono",ui-monospace,monospace;--spring:cubic-bezier(.34,1.56,.64,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--ink);font:15px/1.6 var(--mono);font-variation-settings:"wdth" 87.5;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.bar{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:10px;padding:clamp(14px,2vw,28px) max(4vw,16px)}
+.brand{margin-right:auto;font-weight:700;letter-spacing:-.02em;font-size:17px;font-variation-settings:"wdth" 112.5;display:flex;align-items:center;gap:10px}
+.brand i{width:12px;height:12px;border-radius:50%;background:var(--red);display:inline-block;animation:led 1.2s steps(2) infinite}
+@keyframes led{50%{opacity:.2}}
+.pill{height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;white-space:nowrap;transition:background .2s,color .2s,transform .25s var(--spring)}
+.pill:hover{background:var(--ink);color:var(--desk);transform:rotate(-2deg)}
+.pill.circle{width:44px;padding:0;justify-content:center}
+.lang button{padding:0 2px;opacity:.45}.lang button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.lang:hover{background:none;color:inherit;transform:none}
+.cta{background:var(--ink);color:var(--desk)}
+.cta:hover{background:var(--red);border-color:var(--red);color:#fff}
+.run{height:520vh;position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;padding:0 max(4vw,16px)}
+.copy{align-self:center;padding-bottom:6vh}
+h1{margin:0;font-size:clamp(38px,6vw,96px);line-height:.95;font-weight:800;letter-spacing:-.05em;font-variation-settings:"wdth" var(--w,112.5);text-wrap:balance;max-width:9ch}
+.copy p{max-width:38ch;color:var(--muted);margin:28px 0 0;font-size:16px}
+.hint{display:inline-flex;gap:10px;align-items:center;margin-top:28px;font-size:13px;font-weight:600}
+.hint span{display:inline-block;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(5px)}}
+/* printer */
+.printer{position:relative;height:100%;display:flex;justify-content:center}
+.slot{position:absolute;bottom:9vh;width:min(520px,96%);height:26px;border-radius:13px;background:var(--slot);z-index:3;box-shadow:0 -8px 0 -4px rgba(0,0,0,.12) inset}
+.slot::after{content:"";position:absolute;left:18px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.feed{position:absolute;bottom:calc(9vh + 13px);max-width:88%;display:flex;flex-direction:column;justify-content:flex-end;z-index:2;transform-origin:50% 100%}
+.paper{background:var(--paper);color:var(--pink);padding:28px 26px 24px;font-size:clamp(12px,1.05vw,16px);line-height:1.75;white-space:pre;filter:drop-shadow(0 18px 24px rgba(0,0,0,.14));
+ --m:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/14px 7px repeat-x,linear-gradient(#000 0 0) 0 7px/100% calc(100% - 7px) no-repeat;-webkit-mask:var(--m);mask:var(--m);overflow:hidden;position:relative}
+.paper .ln{display:block;height:1.75em;overflow:hidden}
+.paper .big{font-size:1.5em;white-space:pre-wrap;width:0;min-width:100%;line-height:1.2;height:auto;white-space:pre-wrap;font-weight:800;font-variation-settings:"wdth" 112.5;letter-spacing:-.03em;padding:6px 0}
+.paper .c{text-align:center}
+.paper .b{font-weight:800}
+.bars{display:flex;gap:2px;height:46px;margin:8px 0 4px;justify-content:center}
+.bars i{background:var(--pink);display:block}
+.stamp{position:absolute;right:16px;top:var(--st,50%);border:3px solid var(--red);color:var(--red);padding:6px 12px;border-radius:8px;font-weight:800;font-size:16px;letter-spacing:.04em;transform:rotate(-12deg) scale(2.4);opacity:0;mix-blend-mode:multiply;font-variation-settings:"wdth" 112.5;pointer-events:none}
+.stamp.on{animation:stamp .38s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes stamp{60%{transform:rotate(-12deg) scale(.92);opacity:1}100%{transform:rotate(-12deg) scale(1);opacity:.92}}
+.end{position:absolute;bottom:max(12px,calc(9vh - 70px));left:50%;translate:-50% 0;z-index:4;display:flex;flex-direction:column;gap:12px;align-items:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.end.on{opacity:1;pointer-events:auto}
+.crumple{height:52px;padding:0 24px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:14px;transition:transform .25s var(--spring)}
+.crumple:hover{transform:scale(1.06) rotate(-3deg)}
+.tile{position:absolute;bottom:calc(9vh + 40px);z-index:5;width:min(300px,80%);background:var(--mint);color:var(--pink);border-radius:28px;padding:22px;display:none}
+.tile h3{margin:0 0 8px;font-size:18px;font-weight:800;font-variation-settings:"wdth" 112.5;letter-spacing:-.03em}
+.tile p{margin:0 0 16px;font-size:13px}
+.tile .row{display:flex;gap:8px;flex-wrap:wrap}
+.tile button{height:44px;padding:0 16px;border-radius:999px;background:var(--pink);color:#fff;font-weight:600;font-size:13px}
+.tile button.ghost{background:rgba(20,20,22,.1);color:var(--pink)}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translate(2px,-2px)}50%{transform:translate(-3px,1px)}75%{transform:translate(1px,2px)}}
+.toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--ink);color:var(--desk);padding:12px 18px;border-radius:999px;font-size:13px;opacity:0;transform:translateY(16px);transition:.3s var(--spring);z-index:30;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+@media(max-width:760px){
+ .stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding-top:84px}
+ .copy{padding:0}.copy p{display:none}.hint{margin-top:14px}
+ h1{max-width:none;font-size:clamp(34px,10vw,48px)}
+ .cta .soon,.brand b{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+ <div class="brand"><i></i><b>KAPELKA</b></div>
+ <div class="pill lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button>/<button data-lang="ru" aria-pressed="false">RU</button></div>
+ <button class="pill circle" id="snd" aria-label="Sound" aria-pressed="true"></button>
+ <button class="pill cta" id="cta"><span data-t="cta">Get Kapelka</span><span class="soon" data-t="soon">· soon</span></button>
+</header>
+<div class="run" id="run">
+ <div class="stage" id="stage">
+  <div class="copy">
+   <h1 id="h1" data-t="h1">Stop keeping receipts.</h1>
+   <p data-t="lead">Write “coffee 25k” in Telegram, the Mini App or on iPhone. Kapelka turns it into a record with a category in two seconds.</p>
+   <div class="hint" id="hint"><span>↓</span><b data-t="hint">Scroll to print</b></div>
+  </div>
+  <div class="printer">
+   <div class="feed" id="feed"><div class="paper" id="paper"><div id="lines"></div><div class="stamp" id="stamp" data-t="stamp">RECORDED</div></div></div>
+   <div class="slot" aria-hidden="true"></div>
+   <div class="end" id="end"><button class="crumple" id="crumple" data-t="crumple">Crumple it</button></div>
+   <div class="tile" id="tile" role="status"><h3 data-t="tileH">4 records saved</h3><p data-t="tileP">−305 000 sum · Cafe, Transport, Food, Groceries</p><div class="row"><button id="again" class="ghost" data-t="again">Print again</button><button id="cta2" data-t="cta">Get Kapelka</button></div></div>
+  </div>
+ </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const W=30,pad=(a,b)=>a+" "+".".repeat(Math.max(1,W-a.length-b.length-2))+" "+b,rule=c=>c.repeat(W);
+const today=new Date(),dd=String(today.getDate()).padStart(2,"0")+"."+String(today.getMonth()+1).padStart(2,"0")+"."+today.getFullYear();
+const T={
+ en:{cta:"Get Kapelka",soon:"· soon",h1:"Stop keeping receipts.",lead:"Write “coffee 25k” in Telegram, the Mini App or on iPhone. Kapelka turns it into a record with a category in two seconds.",hint:"Scroll to print",stamp:"RECORDED",crumple:"Crumple it",tileH:"4 records saved",tileP:"−305 000 sum · Cafe, Transport, Food, Groceries",again:"Print again",toast:"Kapelka is almost ready. Coming soon.",
+  lines:[["c b","KAPELKA"],["c","personal finance, by text"],["",rule("*")],["",pad("RECEIPT #0001",dd)],["",rule("-")],["",pad("COFFEE","25 000")],["",pad("TAXI","40 000")],["",pad("LUNCH","60 000")],["",pad("GROCERIES","180 000")],["",rule("-")],["b",pad("TOTAL","305 000")],["",pad("TIME TO RECORD","2 s")],["",rule("=")],["big","You typed one line. We did the rest."],["",""],["","  > coffee 25k"],["","  > taxi 40k lunch 60k"],["","  > groceries 180k"],["",""],["c","TELEGRAM · MINI APP · iOS"],["",rule("=")],["c b","THANK YOU, KEEP NOTHING"],["bars",""]]},
+ ru:{cta:"Скачать Kapelka",soon:"· скоро",h1:"Хватит хранить чеки.",lead:"Напишите «кофе 25к» в Telegram, в Mini App или на iPhone. Kapelka за две секунды превратит это в запись с категорией.",hint:"Листайте — печатаем",stamp:"ЗАПИСАНО",crumple:"Смять чек",tileH:"4 записи сохранены",tileP:"−305 000 сум · Кафе, Транспорт, Еда, Продукты",again:"Напечатать снова",toast:"Kapelka почти готова. Скоро.",
+  lines:[["c b","KAPELKA"],["c","учёт денег одной фразой"],["",rule("*")],["",pad("ЧЕК №0001",dd)],["",rule("-")],["",pad("КОФЕ","25 000")],["",pad("ТАКСИ","40 000")],["",pad("ОБЕД","60 000")],["",pad("ПРОДУКТЫ","180 000")],["",rule("-")],["b",pad("ИТОГО","305 000")],["",pad("ВРЕМЯ НА ЗАПИСЬ","2 с")],["",rule("=")],["big","Вы написали одну строку. Остальное — мы."],["",""],["","  > кофе 25к"],["","  > такси 40к обед 60к"],["","  > продукты 180к"],["",""],["c","TELEGRAM · MINI APP · iOS"],["",rule("=")],["c b","СПАСИБО, ЧЕК НЕ НУЖЕН"],["bars",""]]}};
+const $=s=>document.querySelector(s),root=document.documentElement,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=store.get("kp-lang")||"en",printed=-1,stamped=false,crumpled=false;
+const linesEl=$("#lines"),feed=$("#feed"),paper=$("#paper"),stamp=$("#stamp"),end=$("#end"),tile=$("#tile");
+
+/* sound */
+let ac=null,soundOn=store.get("kp-snd")!=="0",gesture=false,lastTick=0;
+addEventListener("pointerdown",()=>gesture=true);addEventListener("keydown",()=>gesture=true);addEventListener("wheel",()=>gesture=true,{passive:true});addEventListener("touchstart",()=>gesture=true,{passive:true});
+function noise(dur,vol,freq){if(!soundOn||!gesture)return;try{ac=ac||new AudioContext();const n=ac.sampleRate*dur,buf=ac.createBuffer(1,n,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**2;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type="bandpass";f.frequency.value=freq;g.gain.value=vol;s.buffer=buf;s.connect(f).connect(g).connect(ac.destination);s.start()}catch(e){}}
+function thump(){if(!soundOn||!gesture)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(45,t+.18);g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.25)}catch(e){}noise(.08,.25,900)}
+const tick=()=>{const n=performance.now();if(n-lastTick>28){lastTick=n;noise(.018,.18,3200+Math.random()*800)}};
+const sndIcon=()=>{$("#snd").textContent=soundOn?"♪":"×";$("#snd").setAttribute("aria-pressed",soundOn)};
+$("#snd").onclick=()=>{soundOn=!soundOn;store.set("kp-snd",soundOn?"1":"0");sndIcon();tick()};
+
+/* build lines (hidden), then reveal char by char */
+let L=[],total=0;
+function build(){linesEl.innerHTML="";L=T[lang].lines.map(([cls,txt])=>{const el=document.createElement("span");el.className="ln "+cls.split(" ").filter(Boolean).join(" ");
+  if(cls==="bars"){el.className="bars";let h="";for(let i=0;i<46;i++)h+=`<i style="width:${1+((i*7919)%4)}px"></i>`;el.innerHTML=h;el.style.display="none"}
+  else{el.textContent="";el.style.display="none"}
+  linesEl.append(el);return{el,txt,len:Math.max(1,txt.length)}});
+ total=L.reduce((a,l)=>a+l.len,0);printed=-1;render(lastK)}
+let lastK=0;
+function render(k){k=Math.max(0,Math.min(total,Math.round(k)));if(k===printed)return;const grew=k>printed;printed=k;let left=k,stampAt=-1;
+ L.forEach((l,i)=>{const show=Math.min(l.len,Math.max(0,left));left-=l.len;
+  if(show<=0){l.el.style.display="none";return}
+  l.el.style.display="";if(l.el.className!=="bars")l.el.textContent=l.txt.slice(0,show);
+  if(/^(TOTAL|ИТОГО)/.test(l.txt)&&show===l.len)stampAt=i});
+ if(grew)tick();
+ if(stampAt>-1&&!stamped){stamped=true;stamp.style.setProperty("--st",(L[stampAt].el.offsetTop-6)+"px");stamp.classList.add("on");thump();$("#stage").classList.remove("shake");void $("#stage").offsetWidth;$("#stage").classList.add("shake")}
+ if(stampAt===-1&&stamped){stamped=false;stamp.classList.remove("on")}
+ end.classList.toggle("on",k>=total&&!crumpled)}
+
+/* scroll → characters */
+const run=$("#run");let raf=0,boot=0;
+function onScroll(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=run.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+ lastK=Math.max(boot,p*total*1.04);if(!crumpled)render(lastK);
+ $("#h1").style.setProperty("--w",112.5-p*37.5);$("#hint").style.opacity=p>.02?0:1})}
+addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);
+
+/* the header prints by itself so the page is alive at once */
+function autoPrint(){const target=L.slice(0,4).reduce((a,l)=>a+l.len,0);if(reduce){boot=target;render(target);return}
+ (function step(){if(boot<target){boot+=1;if(boot>lastK){lastK=boot;render(boot)}setTimeout(step,22)}})()}
+
+/* crumple → tile */
+$("#crumple").onclick=()=>{crumpled=true;end.classList.remove("on");noise(.5,.5,1400);
+ const a=feed.animate([{transform:"none",filter:"none"},{transform:"scale(.7,.8) rotate(6deg)",borderRadius:"40px",offset:.35},{transform:"scale(.18) rotate(-200deg)",offset:.75},{transform:"translateY(40px) scale(.12) rotate(-260deg)",opacity:0}],{duration:reduce?1:900,easing:"cubic-bezier(.6,0,.4,1)",fill:"forwards"});
+ a.onfinish=()=>{tile.style.display="block";tile.animate([{transform:"translateY(60px) scale(.6)",opacity:0},{transform:"translateY(-8px) scale(1.04)",opacity:1,offset:.7},{transform:"none"}],{duration:reduce?1:620,easing:"cubic-bezier(.34,1.56,.64,1)"});thump()}};
+$("#again").onclick=()=>{crumpled=false;tile.style.display="none";feed.getAnimations().forEach(a=>a.cancel());stamped=false;stamp.classList.remove("on");printed=-1;scrollTo({top:0,behavior:reduce?"auto":"smooth"});boot=0;lastK=0;render(0);setTimeout(autoPrint,600)};
+
+/* i18n + cta */
+function setLang(l){lang=l;store.set("kp-lang",l);root.lang=l;document.querySelectorAll("[data-t]").forEach(n=>n.textContent=T[l][n.dataset.t]);document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));stamped=false;stamp.classList.remove("on");build()}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+const toast=$("#toast");const soon=()=>{toast.textContent=T[lang].toast;toast.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>toast.classList.remove("on"),2400)};
+$("#cta").onclick=soon;$("#cta2").onclick=soon;
+sndIcon();setLang(lang);document.fonts.ready.then(()=>{autoPrint();onScroll()});
+}
+</script>
+</body>
+</html>
