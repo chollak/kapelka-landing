@@ -8,6 +8,7 @@ Open `index.html` in a browser (no build step). Three directions:
 
 | Folder | Idea | Type |
 |---|---|---|
+| `prototypes/story/` | **B + A + G**: the mix as the first screen, then quiet G slides (2.00 seconds, zero tables, three places, ending); the drop shrinks and follows as the only accent | Unbounded + Onest |
 | `prototypes/mix/` | **Chosen**: B + A. Glass input over a WebGL drop; words fly into tiles, digits become drops that fill the pool | Unbounded + Onest |
 | `prototypes/phrase/` | B · Phrase → record: a giant input; letters fly into pastel category tiles, digits roll into the balance | Unbounded + Onest |
 | `prototypes/receipt/` | D · Endless receipt: scrolling prints a receipt, a stamp lands on the total, crumple it into a tile | Martian Mono (variable width) |
