@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapelka · Prototypes</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..800&family=Onest:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f5,#111214);--ink:light-dark(#141416,#f4f4f6);--muted:light-dark(#5d5d66,#a3a3ad)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Onest",system-ui,sans-serif;padding:clamp(24px,5vw,72px) max(5vw,16px)}
+h1{font:700 clamp(32px,5vw,64px)/1 "Unbounded",sans-serif;letter-spacing:-.04em;margin:0 0 12px}
+p{color:var(--muted);margin:0 0 40px;max-width:52ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+a{display:flex;flex-direction:column;justify-content:space-between;min-height:240px;border-radius:32px;padding:24px;color:#141416;text-decoration:none;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+a:hover{transform:translateY(-6px) rotate(-1deg)}
+a b{font:700 24px/1.1 "Unbounded",sans-serif;letter-spacing:-.03em}a span{font-size:15px;opacity:.75}
+</style>
+</head>
+<body>
+<h1>Kapelka landing</h1>
+<p>Three hero prototypes. Each one works in English and Russian, has a sound switch and a “coming soon” button.</p>
+<div class="grid">
+<a href="../" style="background:#e3dcff"><b>B + A + G · Story</b><span>Glass input over the drop on the first screen, then quiet full-screen slides; the drop follows as the only accent.</span></a>
+<a href="mix/" style="background:#c9efd9"><b>B + A · Phrase and drop</b><span>The chosen mix: a glass input over a living drop; words become tiles, digits drip into the month.</span></a>
+<a href="phrase/" style="background:#ffd6e0"><b>B · Phrase</b><span>Type “coffee 25k”: letters fly into category tiles, digits roll into the balance.</span></a>
+<a href="receipt/" style="background:#fbefb3"><b>D · Receipt</b><span>Scroll prints a receipt, a stamp marks it, then you crumple it into a tile.</span></a>
+<a href="drop/" style="background:#cfe3ff"><b>A · Drop</b><span>A liquid drop follows the cursor; every tap drips a spend into the month's pool.</span></a>
+<a href="silence/" style="background:#e6e6ea"><b>G · Silence</b><span>One huge thin phrase per screen: a timer to 2.00, a phrase splitting into a record, a grid that dissolves.</span></a>
+<a href="tiles/" style="background:#fbefb3"><b>C · Tiles</b><span>A month of spending falls as pastel tiles: grab, throw, then snap them into a bento grid.</span></a>
+</div>
+</body>
+</html>

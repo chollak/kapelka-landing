@@ -4,11 +4,11 @@ Landing page for Kapelka (Telegram bot, Mini App, iOS). Hosting target: GitHub P
 
 ## Now: hero prototypes
 
-Open `index.html` in a browser (no build step). Three directions:
+Live at https://chollak.github.io/kapelka-landing/ (GitHub Pages from `main`, no build step). The landing is `index.html`; the other prototypes are at `prototypes/`.
 
 | Folder | Idea | Type |
 |---|---|---|
-| `prototypes/story/` | **Current landing prototype (B + A + G + C)**: liquid preloader, mix hero with hold-to-speak voice, quiet G slides, race against a spreadsheet that then shatters into tiles, physics month-in-tiles block, category ring with tappable slices, slang examples (RU/UZ/EN), finale with tilting phone and waitlist field (not connected yet), footer pool to drip into with a rain easter egg (tap the logo 5 times); the drop follows every slide and sticks to buttons | Unbounded + Onest |
+| `index.html` (site root, was `prototypes/story/`) | **Current landing prototype (B + A + G + C)**: liquid preloader, mix hero with hold-to-speak voice, quiet G slides, race against a spreadsheet that then shatters into tiles, physics month-in-tiles block, category ring with tappable slices, slang examples (RU/UZ/EN), finale with tilting phone and waitlist field (not connected yet), footer pool to drip into with a rain easter egg (tap the logo 5 times); the drop follows every slide and sticks to buttons | Unbounded + Onest |
 | `prototypes/mix/` | **Chosen**: B + A. Glass input over a WebGL drop; words fly into tiles, digits become drops that fill the pool | Unbounded + Onest |
 | `prototypes/phrase/` | B · Phrase → record: a giant input; letters fly into pastel category tiles, digits roll into the balance | Unbounded + Onest |
 | `prototypes/receipt/` | D · Endless receipt: scrolling prints a receipt, a stamp lands on the total, crumple it into a tile | Martian Mono (variable width) |
