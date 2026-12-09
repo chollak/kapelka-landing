@@ -144,6 +144,81 @@ body.loading .wrap,body.loading .bar{opacity:0}
 .scr .comp{margin-top:auto;background:#fff;border-radius:999px;height:40px;display:flex;align-items:center;padding:0 6px 0 14px;font:500 13px var(--disp);color:#141416}
 .scr .comp em{margin-left:auto;width:30px;height:30px;border-radius:50%;background:#141416;display:block}
 @media(max-width:700px){.finale{grid-template-columns:1fr;align-content:center;gap:20px;padding-top:80px}.phone{width:200px;height:414px;border-radius:34px;padding:7px}.scr{border-radius:28px;padding:34px 10px 10px;gap:7px;font-size:10px}.scr .tl div{height:48px;padding:7px;border-radius:12px}.scr .bal b{font-size:18px}.stagep{justify-self:center}.finale .cap{margin-top:14px}.wl{margin-top:18px}.scr .op{padding:3px 0}.scr .op i{width:20px;height:20px}.scr .tl span{font-size:10px;white-space:nowrap}.scr .tl b{font-size:8px}.scr .comp{height:32px;font-size:11px}.scr .comp em{width:24px;height:24px}}
+/* showing slides */
+.slide.show{justify-content:flex-start;padding-top:calc(44px + 2*clamp(16px,2.4vw,32px) + 4px);padding-bottom:clamp(16px,3vh,32px);gap:clamp(14px,2.6vh,28px)}
+.show .ttl{font:300 clamp(28px,4.2vw,64px)/1 var(--disp);letter-spacing:-.05em;margin:0;max-width:20ch}.show .ttl b{font-weight:700}
+.show .cap{margin:10px 0 0;font-size:16px}
+.go.ghost{background:var(--track);color:var(--ink);height:48px;align-self:flex-start}
+.race{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:1100px;width:100%}
+.lane{background:var(--card);border-radius:28px;padding:18px;display:flex;flex-direction:column;gap:12px;min-height:300px;position:relative;overflow:hidden}
+.lh{display:flex;justify-content:space-between;align-items:baseline}.lh b{font:600 15px var(--disp)}
+.clk{font:500 clamp(22px,2.4vw,34px)/1 var(--disp);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.k .clk.stop{color:#14532d;background:#c9efd9;border-radius:999px;padding:4px 12px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.form label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.form label.wide{grid-column:1/-1}
+.form i{font-style:normal;height:36px;border-radius:10px;border:1.5px solid var(--track);display:flex;align-items:center;padding:0 10px;font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden}
+.form i.on{border-color:var(--ink)}
+.form i.dd::after{content:"";margin-left:auto;width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);rotate:45deg;translate:0 -2px}
+.form .save{font-style:normal;grid-column:1/-1;height:40px;border-radius:999px;background:var(--track);display:grid;place-items:center;font-weight:600;color:var(--muted);transition:.2s}
+.form .save.on{background:var(--ink);color:var(--bg)}
+.kin{height:64px;border-radius:999px;border:1.5px solid var(--track);display:flex;align-items:center;padding:0 22px;font:500 24px var(--disp);letter-spacing:-.04em}
+.kc{width:2px;height:28px;background:var(--ink);margin-left:2px;animation:blink 1s steps(2) infinite}
+.ktile{width:150px;height:110px;border-radius:24px;background:#ffd6e0;color:#141416;padding:14px;display:flex;flex-direction:column;justify-content:space-between;opacity:0;transform:scale(.5) rotate(-6deg);transition:.5s var(--spring)}
+.ktile b{font:600 14px var(--disp)}.ktile span{font:500 22px var(--disp);letter-spacing:-.04em}
+.ktile.on{opacity:1;transform:none}
+.done{display:inline-flex;gap:6px;align-items:center;font-weight:600;color:#14532d;background:#c9efd9;border-radius:999px;padding:6px 12px;align-self:flex-start;opacity:0;transition:.4s}
+.done.on{opacity:1}
+.shatter{position:relative;width:100%;max-width:1100px;flex:1;min-height:0;max-height:440px}
+.sheetx{position:absolute;inset:0;background:#fff;color:#1d1d1f;border-radius:14px;overflow:hidden;display:grid;grid-template-columns:36px 1.1fr 1.3fr 1fr 1.6fr;grid-auto-rows:minmax(0,1fr);font:13px/1 ui-monospace,Menlo,monospace;border:1px solid #dcdce2;transition:opacity .5s,transform .5s}
+.sheetx div{border-right:1px solid #e6e6ea;border-bottom:1px solid #e6e6ea;display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}
+.sheetx .h{background:#f4f4f6;color:#8a8a92;justify-content:center;padding:0}
+.sheetx .n{justify-content:flex-end}
+.sheetx .sel{outline:2px solid #1a7f4b;outline-offset:-2px}
+.sheetx .f{color:#1a7f4b}
+.gone .sheetx{opacity:0;transform:scale(.97)}
+.ztiles{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:12px;pointer-events:none}
+.zt{border-radius:28px;color:#141416;padding:18px;display:flex;flex-direction:column;justify-content:space-between;opacity:0;transform:scale(.4) rotate(-6deg);transition:.6s var(--spring)}
+.zt b{font:600 16px var(--disp)}.zt span{font:500 26px var(--disp);letter-spacing:-.04em}.zt em{font-style:normal;font-size:13px;opacity:.65}
+.gone .zt{opacity:1;transform:none}
+.cellfly{position:fixed;left:0;top:0;z-index:50;pointer-events:none;font:13px/1 ui-monospace,Menlo,monospace;color:#1d1d1f;background:#fff;border:1px solid #e6e6ea;padding:8px 10px;white-space:nowrap;will-change:transform,opacity}
+.plat{display:grid;grid-template-columns:1.15fr 1fr .85fr;gap:16px;width:100%;max-width:1100px;flex:1;min-height:0;max-height:460px;align-items:stretch}
+.dev{position:relative;border-radius:28px;background:var(--card);display:flex;flex-direction:column;overflow:hidden;padding:14px;gap:10px}
+.dev .lbl{position:absolute;bottom:10px;right:16px;margin:0;font:600 12px var(--disp);color:var(--muted)}
+.dh{display:flex;align-items:center;gap:10px}.dh b{font:600 14px var(--disp)}.dh small{display:block;color:var(--muted);font-size:12px}
+.tg{background:light-dark(#e4ecf4,#17212b)}
+.tg .dh{background:var(--card);margin:-14px -14px 0;padding:12px 14px}
+.av{width:34px;height:34px;border-radius:50%;background:#141416 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23fff'%3E%3Crect x='4' y='9' width='2' height='6' rx='1'/%3E%3Crect x='8' y='6' width='2' height='12' rx='1'/%3E%3Crect x='12' y='7' width='2' height='10' rx='1'/%3E%3Crect x='16' y='10' width='2' height='4' rx='1'/%3E%3C/g%3E%3C/svg%3E") center/70% no-repeat}
+.chat{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;overflow:hidden;padding-bottom:6px}
+.msg{max-width:78%;padding:8px 12px;border-radius:16px;font-size:14px;line-height:1.3;animation:pin .35s var(--spring)}
+.msg.me{align-self:flex-end;background:light-dark(#d9f5c8,#2b5278);border-bottom-right-radius:4px}
+.msg.bot{align-self:flex-start;background:var(--card);border-bottom-left-radius:4px}
+.msg.bot b{font-weight:600}
+.msg.dots{letter-spacing:2px;color:var(--muted)}
+@keyframes pin{from{opacity:0;transform:translateY(10px) scale(.9)}}
+.tin{height:40px;border-radius:999px;background:var(--card);display:flex;align-items:center;padding:0 14px;font-size:14px;margin-bottom:22px}
+.tin i{width:1.5px;height:18px;background:var(--ink);margin-left:1px;animation:blink 1s steps(2) infinite}
+.dbal small{color:var(--muted);font-size:12px}.dbal b{display:block;font:600 clamp(18px,1.9vw,26px)/1.1 var(--disp);letter-spacing:-.04em;transition:color .3s}
+.dbal b.flash{color:#1a7f4b}
+.list{display:flex;flex-direction:column;gap:2px;background:var(--bg);border-radius:18px;padding:6px 10px;overflow:hidden;margin-bottom:22px}
+.row{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px}
+.row i{width:24px;height:24px;border-radius:50%;flex:none}.row span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row b{font-weight:600;white-space:nowrap}
+.row.new{animation:rin .6s var(--spring)}
+@keyframes rin{from{opacity:0;transform:translateY(-14px);background:#c9efd9}}
+.ios{border:8px solid #141416;border-radius:38px;padding-top:30px}
+.notch{position:absolute;top:6px;left:50%;translate:-50% 0;width:70px;height:20px;border-radius:12px;background:#141416}
+@media(max-width:700px){
+ .race{grid-template-columns:1fr;gap:10px}.lane{min-height:0;padding:14px;gap:8px;border-radius:22px}
+ .form{gap:5px}.form i{height:28px;font-size:12px}.form label{font-size:10px}.form .save{height:30px}
+ .kin{height:46px;font-size:18px}.ktile{position:absolute;right:14px;bottom:14px;width:110px;height:76px;padding:10px;border-radius:18px}.ktile span{font-size:16px}.ktile b{font-size:11px}
+ .show .cap{font-size:14px}.show{gap:12px}
+ .sheetx{grid-template-columns:24px 1fr 1.1fr 1fr;font-size:11px}.sheetx .xn{display:none}.sheetx div{padding:0 6px}
+ .zt{padding:12px;border-radius:20px}.zt span{font-size:18px}.zt b{font-size:12px}
+ .plat{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:10px;max-height:none}
+ .tg{grid-column:1/-1;height:168px}.ma,.ios{height:232px}.list .row:nth-child(n+4){display:none}.dev .lbl{bottom:6px;font-size:10px}.dbal b{font-size:16px}
+ .zt{white-space:nowrap}.zt span{font-size:16px!important}.chat{gap:4px}.msg{font-size:12px;padding:6px 10px}.tin{height:32px;margin-bottom:18px;font-size:12px}
+ .dev{padding:10px;border-radius:22px}.ios{border-width:6px;border-radius:30px;padding-top:24px}.list{padding:4px 8px;margin-bottom:18px}.row{font-size:11px;padding:4px 0}.row i{width:18px;height:18px}
+}
 /* quiet slides (G) */
 .slide{height:100svh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:0 max(6vw,20px);position:relative;overflow:hidden}
 .slide>*{position:relative}
@@ -207,21 +282,44 @@ body.loading .wrap,body.loading .bar{opacity:0}
   <div class="bal glass"><small data-t="bal">Spent this month</small><span class="odo" id="odo" aria-live="polite"></span></div>
  </footer>
 </div>
-<section class="slide" id="s1">
- <h2 class="big"><span class="mask"><span><span class="num" id="timer">0.00</span> <span class="unitx" data-t="sec">seconds</span></span></span></h2>
- <p class="cap fade" data-t="c1">That's how long a spend takes to record.</p>
+<section class="slide show" id="s1" data-home=".93,.86" data-mhome=".88,.93">
+ <div class="shead"><h2 class="ttl" data-t="rH" data-html>2 seconds <b>vs. a spreadsheet.</b></h2><p class="cap" id="rCap" data-t="rC">Same coffee, recorded two ways. Watch the clocks.</p></div>
+ <div class="race">
+  <div class="lane"><div class="lh"><b data-t="rA">Spreadsheet</b><span class="clk" id="clkA">0.0 s</span></div>
+   <div class="form" id="form">
+    <label><span data-t="fDate">Date</span><i data-v="09.12.2026"></i></label>
+    <label><span data-t="fCat">Category</span><i data-vt="vCat" class="dd"></i></label>
+    <label><span data-t="fAmt">Amount</span><i data-v="25 000"></i></label>
+    <label><span data-t="fAcc">Account</span><i data-vt="vAcc" class="dd"></i></label>
+    <label class="wide"><span data-t="fNote">Note</span><i data-vt="vNote"></i></label>
+    <em class="save" id="fSave" data-t="fSave">Save</em>
+   </div></div>
+  <div class="lane k"><div class="lh"><b>Kapelka</b><span class="clk" id="clkB">0.00 s</span></div>
+   <div class="kin"><span id="kt"></span><i class="kc"></i></div>
+   <div class="ktile" id="ktile"><b data-t="vCat">Cafe</b><span>−25 000</span></div>
+   <div class="done" id="kdone"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-t="done">Recorded</span></div>
+  </div>
+ </div>
+ <button class="go ghost" id="again" data-t="again">Race again</button>
 </section>
-<section class="slide" id="s2">
- <div class="sheet" id="sheet" aria-hidden="true"></div>
- <h2 class="big"><span class="mask"><span data-t="zero">Zero tables.</span></span></h2>
- <p class="cap fade" data-t="c3">No columns to fill. No formulas. Kapelka sorts it out.</p>
+<section class="slide show" id="s2" data-home=".93,.86" data-mhome=".88,.93">
+ <div class="shead"><h2 class="ttl" data-t="zH" data-html>Zero tables. <b>Watch this one go.</b></h2><p class="cap" data-t="zC">Kapelka keeps the rows for you and shows you the month as it is.</p></div>
+ <div class="shatter" id="shatter">
+  <div class="sheetx" id="sheetx"></div>
+  <div class="ztiles" id="ztiles"></div>
+ </div>
+ <button class="go ghost" id="zback" data-t="zBack">Back to the table</button>
 </section>
 <section class="slide month" id="month" data-home=".86,.22">
  <div class="mhead"><h2 data-t="mH">Your month, in pieces.</h2><div class="row"><button class="go" id="go" data-t="order">Put in order</button><div class="msum glass" id="msum" aria-live="polite"></div></div></div>
 </section>
-<section class="slide" id="s3">
- <h2 class="big places"><span class="mask"><span><u style="--i:0">Telegram</u></span></span><span class="mask"><span style="transition-delay:.22s"><u style="--i:1">Mini App</u></span></span><span class="mask"><span style="transition-delay:.44s"><u style="--i:2">iPhone</u></span></span></h2>
- <p class="cap fade" data-t="c4">One account, wherever you are when you pay.</p>
+<section class="slide show" id="s3" data-home=".93,.86" data-mhome=".88,.93">
+ <div class="shead"><h2 class="ttl" data-t="pH" data-html>Write in Telegram. <b>It's everywhere.</b></h2><p class="cap" data-t="pC">One record, three places, the same second.</p></div>
+ <div class="plat">
+  <div class="dev tg"><div class="dh"><span class="av"></span><div><b>Kapelka</b><small data-t="bot">bot</small></div></div><div class="chat" id="chat"></div><div class="tin"><span id="tgIn"></span><i></i></div><p class="lbl">Telegram</p></div>
+  <div class="dev ma"><div class="dh"><b>Kapelka</b><small>Mini App</small></div><div class="dbal"><small data-t="mon">December</small><b id="maBal">−1 245 000</b></div><div class="list" id="maList"></div><p class="lbl">Mini App</p></div>
+  <div class="dev ios"><div class="notch"></div><div class="dbal"><small data-t="mon">December</small><b id="ioBal">−1 245 000</b></div><div class="list" id="ioList"></div><p class="lbl">iPhone</p></div>
+ </div>
 </section>
 <section class="slide" id="s4" data-home=".46,.2" data-mhome=".88,.2">
  <div class="finale">
@@ -244,9 +342,9 @@ body.loading .wrap,body.loading .bar{opacity:0}
 <script>
 {
 const T={
- en:{h1:"Every drop counts.",cta:"Get Kapelka",soon:"soon",lead:"Type what you spent the way you'd text a friend. Words become records, numbers become drops.",bal:"Spent this month",ph:"coffee 25k",unit:"sum",toast:"Kapelka is almost ready. Coming soon.",other:"Other",sec:"seconds",c1:"That's how long a spend takes to record.",zero:"Zero tables.",c3:"No columns to fill. No formulas. Kapelka sorts it out.",c4:"One account, wherever you are when you pay.",c5:"Every drop counts. Quietly.",soonL:"Coming soon",mH:"Your month, in pieces.",order:"Put in order",shake:"Shake it up",ofm:"of the month",mon:"December",join:"Join the waitlist",emP:"your@email",emL:"Email",wlNote:"We'll write once, when Kapelka is ready.",wlOk:"Thanks! In this prototype the list isn't connected yet.",hold:"Hold to speak",pMonth:"December",pCafe:"Cafe",pTr:"Transport",pGr:"Groceries",pSal:"Salary",pO1:"Coffee",pO2:"Taxi",pO3:"Lunch",
+ en:{h1:"Every drop counts.",cta:"Get Kapelka",soon:"soon",lead:"Type what you spent the way you'd text a friend. Words become records, numbers become drops.",bal:"Spent this month",ph:"coffee 25k",unit:"sum",toast:"Kapelka is almost ready. Coming soon.",other:"Other",sec:"seconds",c1:"That's how long a spend takes to record.",zero:"Zero tables.",c3:"No columns to fill. No formulas. Kapelka sorts it out.",c4:"One account, wherever you are when you pay.",c5:"Every drop counts. Quietly.",soonL:"Coming soon",mH:"Your month, in pieces.",rH:"2 seconds <b>vs. a spreadsheet.</b>",rC:"Same coffee, recorded two ways. Watch the clocks.",rA:"Spreadsheet",fDate:"Date",fCat:"Category",fAmt:"Amount",fAcc:"Account",fNote:"Note",fSave:"Save",vCat:"Cafe",vAcc:"Card",vNote:"coffee",done:"Recorded",again:"Race again",faster:"",demo:"In this demo:",zH:"Zero tables. <b>Watch this one go.</b>",zC:"Kapelka keeps the rows for you and shows you the month as it is.",zBack:"Back to the table",zAgain:"Break it again",pH:"Write in Telegram. <b>It's everywhere.</b>",pC:"One record, three places, the same second.",bot:"bot",rec:"Recorded",tgPh:["taxi 40k","lunch 60k","coffee 25k","groceries 180k"],sheet:[["09.12","Cafe","25 000","coffee"],["09.12","Transport","40 000","taxi"],["09.12","Food","60 000","lunch"],["08.12","Groceries","180 000","market"],["08.12","Cafe","32 000","latte"],["07.12","Transport","12 000","metro"],["07.12","Food","85 000","dinner"],["06.12","Groceries","95 000","bread, milk"]],order:"Put in order",shake:"Shake it up",ofm:"of the month",mon:"December",join:"Join the waitlist",emP:"your@email",emL:"Email",wlNote:"We'll write once, when Kapelka is ready.",wlOk:"Thanks! In this prototype the list isn't connected yet.",hold:"Hold to speak",pMonth:"December",pCafe:"Cafe",pTr:"Transport",pGr:"Groceries",pSal:"Salary",pO1:"Coffee",pO2:"Taxi",pO3:"Lunch",
   ex:["coffee 25k","taxi 40k lunch 60k","groceries 180k","flowers 120k","salary 9m"]},
- ru:{h1:"Каждая капля на счету.",cta:"Скачать Kapelka",soon:"скоро",lead:"Напишите, на что потратили, как написали бы другу. Слова станут записями, цифры — каплями.",bal:"Потрачено за месяц",ph:"кофе 25к",unit:"сум",toast:"Kapelka почти готова. Скоро.",other:"Другое",sec:"секунды",c1:"Столько занимает записать трату.",zero:"Ноль таблиц.",c3:"Никаких столбцов и формул. Kapelka разберётся сама.",c4:"Один аккаунт, где бы вы ни платили.",c5:"Каждая капля на счету. Тихо.",soonL:"Скоро",mH:"Ваш месяц по кусочкам.",order:"Разложить",shake:"Встряхнуть",ofm:"от месяца",mon:"Декабрь",join:"В лист ожидания",emP:"ваш@email",emL:"Почта",wlNote:"Напишем один раз, когда Kapelka будет готова.",wlOk:"Спасибо! В прототипе список пока не подключён.",hold:"Удерживайте и говорите",pMonth:"Декабрь",pCafe:"Кафе",pTr:"Транспорт",pGr:"Продукты",pSal:"Зарплата",pO1:"Кофе",pO2:"Такси",pO3:"Обед",
+ ru:{h1:"Каждая капля на счету.",cta:"Скачать Kapelka",soon:"скоро",lead:"Напишите, на что потратили, как написали бы другу. Слова станут записями, цифры — каплями.",bal:"Потрачено за месяц",ph:"кофе 25к",unit:"сум",toast:"Kapelka почти готова. Скоро.",other:"Другое",sec:"секунды",c1:"Столько занимает записать трату.",zero:"Ноль таблиц.",c3:"Никаких столбцов и формул. Kapelka разберётся сама.",c4:"Один аккаунт, где бы вы ни платили.",c5:"Каждая капля на счету. Тихо.",soonL:"Скоро",mH:"Ваш месяц по кусочкам.",rH:"2 секунды <b>против таблицы.</b>",rC:"Один и тот же кофе, записанный двумя способами. Смотрите на часы.",rA:"Таблица",fDate:"Дата",fCat:"Категория",fAmt:"Сумма",fAcc:"Счёт",fNote:"Заметка",fSave:"Сохранить",vCat:"Кафе",vAcc:"Карта",vNote:"кофе",done:"Записано",again:"Ещё раз",faster:"",demo:"В этом примере:",zH:"Ноль таблиц. <b>Смотрите, как она исчезает.</b>",zC:"Kapelka ведёт строки за вас и показывает месяц таким, какой он есть.",zBack:"Вернуть таблицу",zAgain:"Разбить снова",pH:"Пишете в Telegram. <b>Видно везде.</b>",pC:"Одна запись, три места, одна и та же секунда.",bot:"бот",rec:"Записал",tgPh:["такси 40к","обед 60к","кофе 25к","продукты 180к"],sheet:[["09.12","Кафе","25 000","кофе"],["09.12","Транспорт","40 000","такси"],["09.12","Еда","60 000","обед"],["08.12","Продукты","180 000","базар"],["08.12","Кафе","32 000","латте"],["07.12","Транспорт","12 000","метро"],["07.12","Еда","85 000","ужин"],["06.12","Продукты","95 000","хлеб, молоко"]],order:"Разложить",shake:"Встряхнуть",ofm:"от месяца",mon:"Декабрь",join:"В лист ожидания",emP:"ваш@email",emL:"Почта",wlNote:"Напишем один раз, когда Kapelka будет готова.",wlOk:"Спасибо! В прототипе список пока не подключён.",hold:"Удерживайте и говорите",pMonth:"Декабрь",pCafe:"Кафе",pTr:"Транспорт",pGr:"Продукты",pSal:"Зарплата",pO1:"Кофе",pO2:"Такси",pO3:"Обед",
   ex:["кофе 25к","такси 40к обед 60к","продукты 180к","цветы 120к","зарплата 9 млн"]}};
 const CATS=[
  {k:["coffee","cafe","latte","кофе","кафе","капучино","латте"],en:"Cafe",ru:"Кафе",c:"--rose"},
@@ -401,24 +499,21 @@ if(!reduce&&matchMedia("(hover:hover)").matches)document.querySelectorAll(".send
 
 /* ---------- i18n + cta ---------- */
 function setLang(l){lang=l;store.set("kp-lang",l);root.lang=l;
- document.querySelectorAll("[data-t]").forEach(n=>n.textContent=T[l][n.dataset.t]);
+ document.querySelectorAll("[data-t]").forEach(n=>{const v=T[l][n.dataset.t];n.hasAttribute("data-html")?n.innerHTML=v:n.textContent=v});
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
  input.dataset.ph=T[l].ph;$("#chips").innerHTML=T[l].ex.map(e=>`<button class="chip glass">${e}</button>`).join("");
  document.querySelectorAll(".tile").forEach(t=>{const c=CATS[t.dataset.ci];t.querySelector(".cat b").textContent=c?c[l]:T[l].other});
- buildH1();renderOdo(spent);document.querySelectorAll("[data-tp]").forEach(n=>n.placeholder=T[l][n.dataset.tp]);if(typeof mLabel==="function"&&mBuilt){mLabel();$("#go").textContent=mOrdered?T[l].shake:T[l].order;if(mOrdered)$("#msum").innerHTML=`<small>${T[l].mon}</small>−${fmt(MT)} ${T[l].unit}`}}
+ buildH1();renderOdo(spent);document.querySelectorAll("[data-tp]").forEach(n=>n.placeholder=T[l][n.dataset.tp]);if(typeof zBuild==="function"){zBuild();zDone=false;$("#shatter").classList.remove("gone");if($("#s2").classList.contains("in"))zIn();if($("#s3").classList.contains("in"))pStart();if($("#s1").classList.contains("in"))race()}if(typeof mLabel==="function"&&mBuilt){mLabel();$("#go").textContent=mOrdered?T[l].shake:T[l].order;if(mOrdered)$("#msum").innerHTML=`<small>${T[l].mon}</small>−${fmt(MT)} ${T[l].unit}`}}
 document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{setLang(b.dataset.lang);tick()});
 const toast=$("#toast");$("#cta").onclick=()=>{toast.textContent=T[lang].toast;toast.classList.add("on");pop(2);clearTimeout(toast.t);toast.t=setTimeout(()=>toast.classList.remove("on"),2400)};
 
 /* quiet slides */
-let timerRaf=0;function runTimer(){cancelAnimationFrame(timerRaf);const el=$("#timer");if(reduce){el.textContent="2.00";return}const t0=performance.now();
- (function f(now){const p=Math.min(1,(now-t0)/2000);el.textContent=(2*p).toFixed(2);if(p<1)timerRaf=requestAnimationFrame(f);else tone(1320,1320,.5,"sine",.05)})(t0)}
-function buildSheet(){const g=$("#sheet"),c=Math.ceil(innerWidth/120),r=Math.ceil(innerHeight/48);g.style.gridTemplateColumns=`repeat(${c},1fr)`;g.style.gridTemplateRows=`repeat(${r},1fr)`;let h="";for(let i=0;i<c*r;i++)h+=`<i style="transition-delay:${reduce?0:(Math.random()*900+300)|0}ms"></i>`;g.innerHTML=h}
 const slides=[...document.querySelectorAll(".slide")];
-const io=new IntersectionObserver(es=>es.forEach(e=>{const s=e.target;if(e.isIntersecting){s.classList.add("in");splash();if(s.id==="month")monthIn();tone(520+slides.indexOf(s)*110,520+slides.indexOf(s)*110,.25,"sine",.03);if(s.id==="s1")runTimer();if(s.id==="s2")setTimeout(()=>s.classList.add("dissolve"),200)}else{s.classList.remove("in","dissolve");if(s.id==="month")monthOut()}}),{threshold:.55});
+const io=new IntersectionObserver(es=>es.forEach(e=>{const s=e.target;if(e.isIntersecting){s.classList.add("in");splash();if(s.id==="month")monthIn();tone(520+slides.indexOf(s)*110,520+slides.indexOf(s)*110,.25,"sine",.03);if(s.id==="s1")race();if(s.id==="s2")zIn();if(s.id==="s3")pStart()}else{s.classList.remove("in","dissolve");if(s.id==="month")monthOut();if(s.id==="s1")raceStop();if(s.id==="s2")zOut();if(s.id==="s3")pStop()}}),{threshold:.55});
 slides.forEach(s=>io.observe(s));
 const prog=$("#prog");addEventListener("scroll",()=>{if(scrollY<innerHeight)measure();const m=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${m?scrollY/m:0})`},{passive:true});
 document.querySelectorAll("[data-soon]").forEach(b=>b.onclick=()=>$("#cta").click());
-buildSheet();addEventListener("resize",buildSheet);
+
 const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 function splash(){if(reduce||pre||scrollY<innerHeight*.5)return;main.r=baseR*.85;for(let i=0;i<3;i++)spawn(main.x+(i-1)*main.r*.4,main.y+main.r*.3,baseR*(.1+Math.random()*.06),false)}
 
@@ -469,6 +564,59 @@ function mOrder(){mOrdered=true;tone(523,784,.3,"sine",.05);buzz([8,40,8]);const
 function mRelease(){mOrdered=false;$("#msum").classList.remove("on");$("#go").textContent=T[lang].order}
 $("#go").onclick=()=>{if(mOrdered){mRelease();tone(784,523,.3,"sine",.05);buzz(15);MB.forEach(b=>{b.vy=-900-Math.random()*900;b.vx=(Math.random()-.5)*1400})}else mOrder()};
 addEventListener("resize",()=>{if(mBuilt){mBuild();mOrdered=false;mRelease()}});
+
+/* slide: race against a spreadsheet */
+let raceT=[],raceRaf=0;
+function raceStop(){raceT.forEach(clearTimeout);raceT=[];cancelAnimationFrame(raceRaf)}
+function race(){raceStop();const L=T[lang],at=(ms,f)=>raceT.push(setTimeout(f,reduce?0:ms));
+ const fields=[...document.querySelectorAll("#form i")];fields.forEach(f=>{f.textContent="";f.classList.remove("on")});$("#fSave").classList.remove("on");
+ $("#kt").textContent="";$("#ktile").classList.remove("on");$("#kdone").classList.remove("on");$("#clkB").classList.remove("stop");$("#rCap").textContent=L.rC;
+ const t0=performance.now();let aDone=0,bDone=0;
+ (function clk(now){const e=(now-t0)/1000;if(!bDone)$("#clkB").textContent=e.toFixed(2)+" s";if(!aDone)$("#clkA").textContent=e.toFixed(1)+" s";if(!aDone||!bDone)raceRaf=requestAnimationFrame(clk)})(t0);
+ // Kapelka: type, tile, stop at 2.00
+ const ph=L.ex[0];[...ph].forEach((c,i)=>at(150+i*120,()=>{$("#kt").textContent+=c;tick()}));
+ at(1550,()=>{$("#kt").textContent="";$("#ktile").classList.add("on");pop(1)});
+ at(2000,()=>{bDone=1;$("#clkB").textContent="2.00 s";$("#clkB").classList.add("stop");$("#kdone").classList.add("on");tone(880,1320,.3,"sine",.05);buzz(10)});
+ // spreadsheet: field by field
+ let t=500;fields.forEach(f=>{const v=f.dataset.v||L[f.dataset.vt];t+=f.classList.contains("dd")?700:350;const s0=t;at(s0,()=>{fields.forEach(x=>x.classList.remove("on"));f.classList.add("on")});
+  if(f.classList.contains("dd")){t+=900;at(t,()=>{f.textContent=v;tick()})}else{[...v].forEach((c,i)=>at(s0+200+i*110,()=>{f.textContent+=c;tick()}));t+=200+v.length*110}});
+ t+=600;at(t,()=>{fields.forEach(x=>x.classList.remove("on"));$("#fSave").classList.add("on");tone(300,200,.2,"triangle",.05)});
+ at(t+200,()=>{aDone=1;const sec=(t+200)/1000;$("#clkA").textContent=sec.toFixed(1)+" s";$("#rCap").textContent=`${L.demo} ${sec.toFixed(1)} s / 2.00 s.`})}
+$("#again").onclick=()=>{buzz(8);race()};
+
+/* slide: a real-looking spreadsheet shatters into tiles */
+const ZC={"Cafe":"#ffd6e0","Кафе":"#ffd6e0","Transport":"#cfe3ff","Транспорт":"#cfe3ff","Food":"#ffdcc8","Еда":"#ffdcc8","Groceries":"#fbefb3","Продукты":"#fbefb3"};
+let zT=[],zDone=false;
+function zBuild(){const L=T[lang],rows=L.sheet,sx=$("#sheetx");let h=`<div class="h"></div>`+["A","B","C","D"].map((c,i)=>`<div class="h${i==3?" xn":""}">${c}</div>`).join("");
+ h+=`<div class="h">1</div><div><b>${L.fDate}</b></div><div><b>${L.fCat}</b></div><div class="n"><b>${L.fAmt}</b></div><div class="xn"><b>${L.fNote}</b></div>`;
+ rows.forEach((r,i)=>{h+=`<div class="h">${i+2}</div><div data-c="${r[1]}">${r[0]}</div><div data-c="${r[1]}">${r[1]}</div><div class="n" data-c="${r[1]}">${r[2]}</div><div class="xn" data-c="${r[1]}">${r[3]}</div>`});
+ const n=rows.length+2;h+=`<div class="h">${n}</div><div></div><div><b>Total</b></div><div class="n sel f">=SUM(C2:C${n-1})</div><div class="xn"></div>`;sx.innerHTML=h;
+ const g={};rows.forEach(r=>{const v=+r[2].replace(/\s/g,"");g[r[1]]=g[r[1]]||{s:0,n:0};g[r[1]].s+=v;g[r[1]].n++});
+ const big=innerWidth<701?118:180;$("#ztiles").innerHTML=Object.entries(g).map(([k,v],i)=>{const sz=Math.round(big*(.75+.25*Math.sqrt(v.s/250000)));return `<div class="zt" data-c="${k}" style="width:${sz}px;height:${Math.round(sz*.82)}px;background:${ZC[k]||"#e6e6ea"};transition-delay:${reduce?0:600+i*90}ms"><b>${k}</b><div><span>${fmt(v.s)}</span><br><em>${v.n}×</em></div></div>`}).join("")}
+function zShatter(){const sh=$("#shatter");if(zDone)return;zDone=true;const tiles={};document.querySelectorAll(".zt").forEach(t=>{const r=t.getBoundingClientRect();tiles[t.dataset.c]=[r.left+r.width/2,r.top+r.height/2]});
+ if(!reduce)document.querySelectorAll("#sheetx [data-c]").forEach((c,i)=>{if(getComputedStyle(c).display==="none")return;const r=c.getBoundingClientRect(),tg=tiles[c.dataset.c],f=document.createElement("div");f.className="cellfly";f.textContent=c.textContent;f.style.width=r.width+"px";f.style.height=r.height+"px";document.body.append(f);
+  const rot=(Math.random()-.5)*90,mx=r.left+(Math.random()-.5)*200,my=r.top-40-Math.random()*120;
+  f.animate([{transform:`translate(${r.left}px,${r.top}px)`},{transform:`translate(${mx}px,${my}px) rotate(${rot}deg)`,offset:.4},{transform:`translate(${tg[0]-r.width/2}px,${tg[1]-r.height/2}px) rotate(${rot*2}deg) scale(.2)`,opacity:0}],{duration:900+Math.random()*300,delay:i*12,easing:"cubic-bezier(.5,0,.3,1)",fill:"forwards"}).onfinish=()=>f.remove()});
+ sh.classList.add("gone");tone(200,90,.4,"sine",.06);buzz([10,30,10]);setTimeout(()=>pop(2),700);$("#zback").textContent=T[lang].zBack}
+function zIn(){zT.forEach(clearTimeout);zT=[setTimeout(zShatter,reduce?0:1100)]}
+function zOut(){zT.forEach(clearTimeout);zDone=false;$("#shatter").classList.remove("gone")}
+$("#zback").onclick=()=>{buzz(8);if(zDone){zDone=false;$("#shatter").classList.remove("gone");$("#zback").textContent=T[lang].zAgain}else zShatter()};
+
+/* slide: one message in Telegram shows up everywhere */
+let pT=[],pN=0,pBal=1245000;
+const PC={"Transport":"#cfe3ff","Транспорт":"#cfe3ff","Food":"#ffdcc8","Еда":"#ffdcc8","Cafe":"#ffd6e0","Кафе":"#ffd6e0","Groceries":"#fbefb3","Продукты":"#fbefb3"};
+function pSeed(){const L=T[lang],seed=L.sheet.slice(3,6);const html=seed.map(r=>`<div class="row"><i style="background:${PC[r[1]]}"></i><span>${r[3]}</span><b>−${r[2]}</b></div>`).join("");$("#maList").innerHTML=html;$("#ioList").innerHTML=html;$("#chat").innerHTML="";$("#tgIn").textContent="";pBal=1245000;$("#maBal").textContent=$("#ioBal").textContent="−"+fmt(pBal)}
+function pStop(){pT.forEach(clearTimeout);pT=[]}
+function pStart(){pStop();pSeed();pCycle()}
+function pCycle(){const L=T[lang],ph=L.tgPh[pN%L.tgPh.length],r=parse(ph)[0];pN++;if(!r)return;const at=(ms,f)=>pT.push(setTimeout(f,reduce?0:ms));const cat=CATS[r.ci],cn=cat?cat[lang]:L.other;
+ [...ph].forEach((c,i)=>at(300+i*90,()=>{$("#tgIn").textContent+=c;tick()}));let t=300+ph.length*90+300;
+ at(t,()=>{$("#tgIn").textContent="";const m=document.createElement("div");m.className="msg me";m.textContent=ph;$("#chat").append(m);whoosh();trim()});
+ at(t+350,()=>{const d=document.createElement("div");d.className="msg bot dots";d.textContent="•••";d.id="dots";$("#chat").append(d);trim()});
+ at(t+1000,()=>{$("#dots")?.remove();const m=document.createElement("div");m.className="msg bot";m.innerHTML=`${L.rec}: <b></b> −${fmt(r.amt)}`;m.querySelector("b").textContent=cn;$("#chat").append(m);trim();
+  ["#maList","#ioList"].forEach(id=>{const row=document.createElement("div");row.className="row new";row.innerHTML=`<i style="background:${PC[cn]||"#e6e6ea"}"></i><span></span><b>−${fmt(r.amt)}</b>`;row.querySelector("span").textContent=r.words;$(id).prepend(row);while($(id).children.length>4)$(id).lastChild.remove()});
+  pBal+=r.amt;["#maBal","#ioBal"].forEach(id=>{const b=$(id);b.textContent="−"+fmt(pBal);b.classList.add("flash");setTimeout(()=>b.classList.remove("flash"),600)});plip();buzz(8)});
+ at(t+3200,pCycle)}
+function trim(){const c=$("#chat");while(c.children.length>5)c.firstChild.remove()}
 
 /* finale: phone tilts toward the pointer, waitlist form */
 const phone=$("#phone"),s4=$("#s4");
