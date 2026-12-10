@@ -88,6 +88,8 @@ h1 .l{display:inline-block;font-weight:var(--w,300);transition:font-weight .3s}
 .foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
 .ledger{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:14px 4px 6px;margin:-14px -4px -6px;perspective:700px}
 .ledger::-webkit-scrollbar{display:none}
+@property --fl{syntax:"<length>";inherits:false;initial-value:0px}@property --fr{syntax:"<length>";inherits:false;initial-value:0px}
+.ledger{-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent);transition:--fl .4s,--fr .4s}.ledger.ml{--fl:56px}.ledger.mr{--fr:88px}
 .tile{flex:none;width:156px;height:118px;border-radius:24px;padding:14px 16px;color:var(--pi);display:flex;flex-direction:column;justify-content:space-between;transform-style:preserve-3d;transition:transform .25s ease-out}
 .tile .cat{font:600 14px/1.1 var(--disp);letter-spacing:-.02em;display:flex;gap:6px;align-items:center}
 .tile .q{width:22px;height:22px;border-radius:50%;background:rgba(20,20,22,.12);display:grid;place-items:center;font:700 12px var(--text)}
@@ -482,6 +484,7 @@ const $=s=>document.querySelector(s),root=document.documentElement,reduce=matchM
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let lang=store.get("kp-lang")||"en",spent=0,demo=true;
 const input=$("#input"),send=$("#send"),ledger=$("#ledger"),odo=$("#odo"),field=$("#field");
+const ledEdge=()=>{const m=ledger.scrollWidth-ledger.clientWidth,x=ledger.scrollLeft;ledger.classList.toggle("ml",x>2);ledger.classList.toggle("mr",x<m-2)};ledger.addEventListener("scroll",ledEdge,{passive:true});addEventListener("resize",ledEdge,{passive:true});
 if(input.contentEditable!=="plaintext-only")input.contentEditable="true";
 const fmt=n=>Math.round(n).toLocaleString("ru-RU").replace(/ /g," ");
 
@@ -553,7 +556,7 @@ function makeTile(r){const c=CATS[r.ci],t=document.createElement("div");t.classN
  const olds=[...ledger.children],first=olds.map(o=>o.getBoundingClientRect().left);
  ledger.prepend(t);ledger.scrollLeft=0;
  olds.forEach((o,i)=>{const dx=first[i]-o.getBoundingClientRect().left;if(dx&&!reduce)o.animate([{transform:`translateX(${dx}px)`},{transform:"none"}],{duration:520,easing:"cubic-bezier(.34,1.3,.64,1)"})});
- [...ledger.children].slice(12).forEach(o=>o.remove());
+ [...ledger.children].slice(12).forEach(o=>o.remove());ledEdge();
  t.addEventListener("pointermove",e=>{if(reduce)return;const b=t.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;t.style.transform=`rotateY(${x*18}deg) rotateX(${-y*18}deg) translateZ(10px)`});
  t.addEventListener("pointerleave",()=>t.style.transform="");
  return t}
