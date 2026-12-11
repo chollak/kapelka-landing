@@ -14,7 +14,9 @@
 <meta name="theme-color" content="#f2f2f4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141416'/%3E%3Cg fill='%23fff'%3E%3Crect x='12' y='24' width='5' height='16' rx='2.5'/%3E%3Crect x='20' y='16' width='5' height='32' rx='2.5'/%3E%3Crect x='28' y='12' width='5' height='40' rx='2.5'/%3E%3Crect x='36' y='18' width='5' height='28' rx='2.5'/%3E%3Crect x='44' y='27' width='5' height='10' rx='2.5'/%3E%3C/g%3E%3C/svg%3E">
-<script>try{var kt=localStorage.getItem("kp-theme");if(kt)document.documentElement.dataset.theme=kt;if(localStorage.getItem("kp-motion")==="0")document.documentElement.classList.add("rm")}catch(e){}</script>
+<script>try{var kt=localStorage.getItem("kp-theme");if(kt)document.documentElement.dataset.theme=kt;if(localStorage.getItem("kp-motion")==="0")document.documentElement.classList.add("rm")}catch(e){}
+/* boot: keep the page hidden until texts and fonts are in place, so nothing jumps on refresh */
+var R=document.documentElement;R.classList.add("boot");try{if(sessionStorage.getItem("kp-pre")||R.classList.contains("rm")||matchMedia("(prefers-reduced-motion: reduce)").matches)R.classList.add("nopre")}catch(e){}setTimeout(function(){R.classList.remove("boot")},1500)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@300..900&display=swap">
@@ -114,6 +116,8 @@ h1 .l{display:inline-block;font-weight:var(--w,300);transition:font-weight .3s}
 .pre{position:fixed;inset:0;z-index:40;display:grid;place-items:center;pointer-events:none;transition:opacity .6s ease}
 .pre b{font:200 clamp(80px,18vw,260px)/1 var(--disp);letter-spacing:-.06em;color:#fff;mix-blend-mode:difference;font-variant-numeric:tabular-nums}
 .pre.out{opacity:0}
+.nopre .pre{display:none}
+.boot body{opacity:0}.unboot body{animation:kin .5s ease both}@keyframes kin{from{opacity:0}}
 body.loading{overflow:hidden}
 body.loading .wrap,body.loading .bar{opacity:0}
 .wrap{transition:opacity .8s ease}.bar{transition:opacity .8s ease,transform .5s cubic-bezier(.2,.8,.2,1)}.bar.hid{transform:translateY(calc(-100% - 8px))}.bar:focus-within{transform:none}
@@ -679,7 +683,7 @@ function step(dt,now){
  if(!reduce&&sp<.3&&now-lastAuto>3200){lastAuto=now;spawn(main.x,main.y+main.r*.6,0,false)}
  const floor=innerHeight-level;
  drops=drops.filter(d=>{d.vy+=1500*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;if(d.y>floor){plip();if(d.money)target=Math.min(innerHeight*.22,target+innerHeight*.006);return false}return true});
- if(pre){if(!preStart)preStart=now;const p=Math.min(1,(now-preStart)/1500),e=p<.5?2*p*p:1-(-2*p+2)**2/2;level=innerHeight*1.08*e;$("#preN").textContent=Math.round(p*100);if(p>=1){pre=false;endPre()}return}
+ if(pre){if(document.documentElement.classList.contains("boot"))return;if(!preStart)preStart=now;const p=Math.min(1,(now-preStart)/1500),e=p<.5?2*p*p:1-(-2*p+2)**2/2;level=innerHeight*1.08*e;$("#preN").textContent=Math.round(p*100);if(p>=1){pre=false;endPre()}return}
  level+=(target-level)*(1-Math.exp(-dt*2.4))}
 
 /* ---------- liquid: WebGL ---------- */
@@ -1011,6 +1015,7 @@ function goldTime(){const now=performance.now();if(now-goldAt<6000)return;goldAt
 
 setCalm(root.classList.contains("rm"),false);themeIcon();
 sndIcon();setLang(lang);
+{const ok=()=>requestAnimationFrame(()=>{const R=document.documentElement;if(R.classList.contains("boot"))R.classList.add("unboot");R.classList.remove("boot")});Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1200))]).then(ok)}
 if(initGL()){size();requestAnimationFrame(frame)}else{size();document.body.insertAdjacentHTML("afterbegin",'<div class="fallback" aria-hidden="true"></div>');requestAnimationFrame(frame)}
 document.fonts.ready.then(()=>{measure();if(!MQ.length)mqBuild();if(!pre)setTimeout(()=>runDemo(0),700)});
 pSeed();new ResizeObserver(layout).observe(document.body);
