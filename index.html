@@ -14,6 +14,7 @@
 <meta name="theme-color" content="#f2f2f4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141416'/%3E%3Cg fill='%23fff'%3E%3Crect x='12' y='24' width='5' height='16' rx='2.5'/%3E%3Crect x='20' y='16' width='5' height='32' rx='2.5'/%3E%3Crect x='28' y='12' width='5' height='40' rx='2.5'/%3E%3Crect x='36' y='18' width='5' height='28' rx='2.5'/%3E%3Crect x='44' y='27' width='5' height='10' rx='2.5'/%3E%3C/g%3E%3C/svg%3E">
+<script>try{var kt=localStorage.getItem("kp-theme");if(kt)document.documentElement.dataset.theme=kt;if(localStorage.getItem("kp-motion")==="0")document.documentElement.classList.add("rm")}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@300..900&display=swap">
@@ -54,7 +55,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .bar{position:fixed;inset:0 0 auto;z-index:20;padding:clamp(16px,2.4vw,32px) max(4vw,16px);display:flex;align-items:center;gap:10px;pointer-events:auto}
 .prog{position:fixed;top:0;left:0;height:1.5px;width:100%;background:var(--ink);transform-origin:0 0;transform:scaleX(0);z-index:21}
 .brand{display:flex;align-items:center;gap:10px;font:600 18px/1 var(--disp);letter-spacing:-.02em;margin-right:auto}
-.mark{width:44px;height:44px;border-radius:14px;background:var(--pi);display:grid;place-items:center}
+.mark{width:44px;height:44px;border-radius:14px;background:light-dark(#141416,#2a2b30);display:grid;place-items:center}
 .mark svg{width:30px;height:30px}
 .mark rect{fill:#fff;transform-box:fill-box;transform-origin:center;animation:talk 1.4s ease-in-out infinite;animation-play-state:paused}
 .speaking .mark rect{animation-play-state:running}
@@ -210,10 +211,10 @@ body.loading .wrap,body.loading .bar{opacity:0}
 .cellfly{position:fixed;left:0;top:0;z-index:50;pointer-events:none;font:13px/1 ui-monospace,Menlo,monospace;color:#1d1d1f;background:#fff;border:1px solid #e6e6ea;padding:8px 10px;white-space:nowrap;will-change:transform,opacity}
 .plat{display:grid;grid-template-columns:1.15fr 1fr .85fr;gap:16px;width:100%;max-width:1100px;flex:1;min-height:0;max-height:460px;align-items:stretch}
 .dev{position:relative;border-radius:28px;background:var(--card);display:flex;flex-direction:column;overflow:hidden;padding:14px;gap:10px}
-.dev .lbl{position:absolute;bottom:10px;right:16px;margin:0;font:600 12px var(--disp);color:var(--muted)}
+.dev .lbl{pointer-events:none;position:absolute;bottom:10px;right:16px;margin:0;font:600 12px var(--disp);color:var(--muted)}
 .dh{display:flex;align-items:center;gap:10px}.dh b{font:600 14px var(--disp)}.dh small{display:block;color:var(--muted);font-size:12px}
 .tg{background:light-dark(#e4ecf4,#17212b)}
-.tg .dh{background:var(--card);margin:-14px -14px 0;padding:12px 14px}
+.tg .dh{background:var(--card);margin:-14px -14px 0;padding:12px 14px}.tg .lbl{top:22px;bottom:auto}
 .av{width:34px;height:34px;border-radius:50%;background:#141416 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23fff'%3E%3Crect x='4' y='9' width='2' height='6' rx='1'/%3E%3Crect x='8' y='6' width='2' height='12' rx='1'/%3E%3Crect x='12' y='7' width='2' height='10' rx='1'/%3E%3Crect x='16' y='10' width='2' height='4' rx='1'/%3E%3C/g%3E%3C/svg%3E") center/70% no-repeat}
 .chat{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;overflow:hidden;padding-bottom:6px}
 .msg{max-width:78%;padding:8px 12px;border-radius:16px;font-size:14px;line-height:1.3;animation:pin .35s var(--spring)}
@@ -314,6 +315,7 @@ body.loading .wrap,body.loading .bar{opacity:0}
 .stage3{position:relative;z-index:2;width:100%;flex:1;min-height:0;max-height:560px;perspective:1600px;display:grid;place-items:center}
 .every .plat{display:flex;gap:clamp(12px,2vw,28px);align-items:stretch;justify-content:center;height:100%;width:100%;max-width:none;max-height:none;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .every .dev{width:min(30vw,380px);flex:none;transition:transform .8s var(--spring),box-shadow .4s}
+.every .plat{pointer-events:none}.every .dev{pointer-events:auto}
 .every .tg{transform:rotateY(22deg) translateZ(-40px)}
 .every .ma{transform:translateZ(30px)}
 .every .ios{transform:rotateY(-22deg) translateZ(-40px)}
@@ -371,9 +373,81 @@ body.loading .wrap,body.loading .bar{opacity:0}
 }
 @media(max-height:720px) and (min-width:701px){.lead{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* calm mode: the same as the system "reduce motion", switched on the page */
+.rm *{animation:none!important;transition:none!important}.rm .cur{display:none}.rm .wd>span,.rm .mask>span{transform:none}.rm .fade{transform:none;opacity:1}
+/* theme drop */
+.thm svg{width:20px;height:20px}.thm .fill{transition:transform .6s var(--spring);transform-origin:50% 100%}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:9999}
+/* skip links: visible only on keyboard focus */
+.skip{position:fixed;left:16px;top:-80px;z-index:90;display:flex;gap:8px}
+.skip:focus-within{top:12px}
+.skip a,.skip button{height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;display:inline-flex;align-items:center;text-decoration:none}
+/* section dots */
+.dots{position:fixed;right:clamp(10px,1.4vw,22px);top:50%;translate:0 -50%;z-index:19;display:flex;flex-direction:column;gap:4px;opacity:0;transition:opacity .4s}
+.dots.on{opacity:1}
+.dots button{width:28px;height:28px;display:grid;place-items:center;position:relative}
+.dots button i{width:7px;height:7px;border-radius:50%;background:color-mix(in srgb,var(--ink) 28%,transparent);transition:transform .35s var(--spring),background .3s,height .35s var(--spring)}
+.dots button[aria-current=true] i{background:var(--ink);height:20px;border-radius:4px}
+.dots button span{position:absolute;right:34px;white-space:nowrap;font-size:12px;font-weight:600;background:var(--ink);color:var(--bg);padding:5px 10px;border-radius:999px;opacity:0;translate:6px 0;transition:.25s;pointer-events:none}
+.dots button:hover span,.dots button:focus-visible span{opacity:1;translate:0 0}
+@media(max-width:700px){.dots{display:none}}
+/* footer controls */
+.fctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sw{height:40px;padding:0 6px 0 14px;border-radius:999px;display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:500;background:var(--track)}
+.sw i{width:36px;height:22px;border-radius:999px;background:color-mix(in srgb,var(--ink) 22%,transparent);position:relative;transition:background .25s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--bg);transition:transform .3s var(--spring)}
+.sw[aria-checked=true] i{background:var(--ink)}.sw[aria-checked=true] i::after{transform:translateX(14px)}
+.eggs{font-size:13px;color:var(--muted)}.eggs b{color:var(--ink)}
+/* live bot: a real input inside the Telegram mock */
+.tin{padding:0 4px 0 14px;gap:6px}
+.tin input{flex:1;height:100%;border:0;background:transparent;font:inherit;color:var(--ink);outline:none;min-width:0}
+.tin input::placeholder{color:var(--muted)}
+.tin button{width:32px;height:32px;border-radius:50%;background:#2aabee;color:#fff;display:grid;place-items:center;flex:none;transition:transform .25s var(--spring),opacity .2s}
+.tin button:disabled{opacity:.35}.tin button svg{width:16px;height:16px}
+.tin:focus-within{box-shadow:0 0 0 2px #2aabee}
+.cchip{display:inline-block;padding:1px 8px;border-radius:999px;color:#141416;font-weight:600}
+.try{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:var(--muted)}
+.try b{color:var(--ink);font-weight:600}
+.try i{width:8px;height:8px;border-radius:50%;background:#2aabee;animation:blink 1.6s infinite}
+@media(max-width:700px){.tg .lbl{display:none}.tg .msg{max-width:92%}.lang button[aria-pressed=true]{display:none}.bar{gap:6px}.tin input{font-size:16px}.tin{height:40px}.try{margin-top:8px;font-size:13px}}
+/* habit leak calculator */
+.slide.leak{height:auto;min-height:100svh;padding-top:calc(44px + 2*clamp(16px,2.4vw,32px) + 8px);padding-bottom:clamp(24px,5vh,56px);gap:clamp(18px,3vh,32px)}
+.lgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);width:100%;max-width:1180px;margin:0 auto;align-items:stretch}
+.habits{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hb{border-radius:28px;padding:16px 18px 14px;display:flex;flex-direction:column;gap:10px;border:1px solid color-mix(in srgb,var(--ink) 7%,transparent)}
+.hb header{display:flex;align-items:center;gap:10px}
+.hb .ic{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-size:18px;flex:none}
+.hb b{font:600 15px/1.15 var(--disp);letter-spacing:-.02em}
+.hb .q{font:500 clamp(24px,2.4vw,34px)/1 var(--disp);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.hb .q small{font:500 13px var(--text);color:var(--muted);letter-spacing:0;margin-left:6px}
+.hb .pr{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.hb .pr input{width:88px;height:30px;border-radius:999px;border:1.5px solid var(--track);background:transparent;color:var(--ink);font:600 13px var(--text);text-align:center;padding:0 8px}
+.hb .pr input:focus{border-color:var(--ink);outline:none}
+.rng{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:transparent;margin:0;--p:50%;--c:var(--sky);touch-action:pan-y}
+.rng::-webkit-slider-runnable-track{height:10px;border-radius:999px;background:linear-gradient(90deg,var(--c) var(--p),var(--track) var(--p))}
+.rng::-moz-range-track{height:10px;border-radius:999px;background:linear-gradient(90deg,var(--c) var(--p),var(--track) var(--p))}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--ink);border:3px solid var(--bg);transition:scale .2s var(--spring)}
+.rng::-moz-range-thumb{width:22px;height:22px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--ink);border:3px solid var(--bg)}
+.rng:active::-webkit-slider-thumb{scale:1.18}
+.rng:focus-visible{outline:none}.rng:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--ink)}
+.lres{border-radius:32px;padding:clamp(20px,2.6vw,34px);display:flex;flex-direction:column;justify-content:space-between;gap:18px;position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--ink) 7%,transparent)}
+.lres .eyebrow{margin:0}
+.lyear{font:300 clamp(40px,4.6vw,78px)/.92 var(--disp);letter-spacing:-.06em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lyear small{font:500 .22em var(--text);letter-spacing:0;color:var(--muted);margin-left:.4em}
+.lstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lstats div{background:color-mix(in srgb,var(--card) 70%,transparent);border-radius:18px;padding:10px 12px}
+.lstats small{display:block;font-size:12px;color:var(--muted)}
+.lstats b{font:600 clamp(15px,1.4vw,20px)/1.2 var(--disp);letter-spacing:-.03em;white-space:nowrap}.lres>*{position:relative;z-index:1}.lres>.jar{position:absolute;z-index:0}
+.lnote{margin:0;color:var(--muted);font-size:15px;max-width:44ch}
+.jar{position:absolute;right:-30px;bottom:-30px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 4%,#a9cbff 30%,#c9bcff 62%,#ffb8ca 96%);opacity:.38;transform:scale(var(--j,.3));transition:transform .7s var(--spring);pointer-events:none;filter:blur(.3px)}
+@media(max-width:860px){.lgrid{grid-template-columns:1fr}.lres{order:-1}}
+@media(max-width:700px){.habits{gap:8px}.hb{padding:12px 12px 10px;border-radius:22px;gap:6px}.hb b{font-size:13px}.hb .ic{width:28px;height:28px;font-size:15px;border-radius:10px}.hb .pr{font-size:12px}.hb .pr input{width:76px}.lstats b{font-size:14px}.lres{border-radius:26px;gap:12px}.lnote{font-size:13px}.lres .lnote{display:none}}
 </style>
 </head>
 <body>
+<div class="skip"><a href="#s3" data-t="skBot">Try the bot</a><a href="#leak" data-t="skLeak">Leak calculator</a><button type="button" class="mtog" data-t="skCalm">Calm mode</button></div>
+<nav class="dots" id="dots" aria-label="Sections"></nav>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div class="pre" id="pre" aria-hidden="true"><b id="preN">0</b></div>
 <div class="prog" id="prog"></div>
@@ -384,6 +458,7 @@ body.loading .wrap,body.loading .bar{opacity:0}
    <span>Kapelka</span>
   </div>
   <div class="pill lang glass" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="ru" aria-pressed="false">RU</button></div>
+  <button class="pill circle glass thm" id="thm" aria-label="Theme"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="thmC"><path d="M12 2.5C9 6.6 5.5 10.4 5.5 14.4a6.5 6.5 0 0 0 13 0c0-4-3.5-7.8-6.5-11.9z"/></clipPath></defs><path d="M12 2.5C9 6.6 5.5 10.4 5.5 14.4a6.5 6.5 0 0 0 13 0c0-4-3.5-7.8-6.5-11.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><g clip-path="url(#thmC)"><rect class="fill" x="0" y="12" width="24" height="24" fill="currentColor"/></g></svg></button>
   <button class="pill circle glass" id="snd" aria-label="Sound" aria-pressed="true"></button>
   <button class="pill cta" id="cta"><span class="dot"></span><span data-t="cta">Get Kapelka</span><span class="soon" data-t="soon">soon</span></button>
  </header>
@@ -438,12 +513,19 @@ body.loading .wrap,body.loading .bar{opacity:0}
 </section>
 <section class="slide every" id="s3" data-home=".5,.9" data-mhome=".5,.93">
  <div class="ebg" aria-hidden="true">Telegram · Mini App · iPhone · </div>
- <div class="thead"><p class="eyebrow" data-t="pE">One record · three places · one second</p><h2 class="ttl2" data-t="pH" data-html>Write in Telegram. <b>It's everywhere.</b></h2></div>
+ <div class="thead"><p class="eyebrow" data-t="pE">One record · three places · one second</p><h2 class="ttl2" data-t="pH" data-html>Write in Telegram. <b>It's everywhere.</b></h2><p class="try"><i></i><span data-t="tryT" data-html>Try it: write <b>taxi 25 000</b> to the bot</span></p></div>
  <div class="stage3" id="stage3"><div class="plat" id="plat">
-  <div class="dev tg"><div class="dh"><span class="av"></span><div><b>Kapelka</b><small data-t="bot">bot</small></div></div><div class="chat" id="chat"></div><div class="tin"><span id="tgIn"></span><i></i></div><p class="lbl">Telegram</p></div>
+  <div class="dev tg"><div class="dh"><span class="av"></span><div><b>Kapelka</b><small data-t="bot">bot</small></div></div><div class="chat" id="chat"></div><form class="tin" id="tgForm"><label for="tgIn" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" data-t="tgL">Message to the bot</label><input id="tgIn" autocomplete="off" enterkeyhint="send" data-tp="tgP" placeholder="taxi 25 000"><button type="submit" id="tgSend" aria-label="Send" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form><p class="lbl">Telegram</p></div>
   <div class="dev ma"><div class="dh"><b>Kapelka</b><small>Mini App</small></div><div class="dbal"><small data-t="mon">December</small><b id="maBal">−1 245 000</b></div><div class="list" id="maList"></div><p class="lbl">Mini App</p></div>
   <div class="dev ios"><div class="notch"></div><div class="dbal"><small data-t="mon">December</small><b id="ioBal">−1 245 000</b></div><div class="list" id="ioList"></div><p class="lbl">iPhone</p></div>
  </div></div>
+</section>
+<section class="slide leak" id="leak" data-home=".9,.16" data-mhome=".88,.08">
+ <div class="thead"><p class="eyebrow" data-t="lE">Habit leak calculator</p><h2 class="ttl2" data-t="lH" data-html>Small stuff? <b>Let's count it.</b></h2></div>
+ <div class="lgrid">
+  <div class="habits" id="habits"></div>
+  <div class="lres glass" aria-live="polite"><div class="jar" id="jar" aria-hidden="true"></div><div><p class="eyebrow" data-t="lY">Leaks out in a year</p><div class="lyear" id="lyear">0</div></div><div class="lstats"><div><small><span data-t="lM">a month</span>, <span data-t="unit">sum</span></small><b id="lmon">0</b></div><div><small><span data-t="lD">a day</span>, <span data-t="unit">sum</span></small><b id="lday">0</b></div><div><small><span data-t="lT">in 10 years</span>, <span data-t="unit">sum</span></small><b id="lten">0</b></div></div><p class="lnote" data-t="lN">Kapelka won't ban your coffee. It just shows how many drops slip away, so you decide.</p></div>
+ </div>
 </section>
 <section class="slide" id="s4" data-home=".88,.16" data-mhome=".86,.1">
  <div class="finale">
@@ -463,7 +545,7 @@ body.loading .wrap,body.loading .bar{opacity:0}
 </section>
 <section class="slide fpool" id="fpool" data-home=".5,.3" data-mhome=".5,.3">
  <div class="fin"><p class="fbig" data-t="fH">Every drop counts.</p><p class="cap" data-t="fC">Move over the water. Tap to drip.</p></div>
- <div class="fbot"><span>© 2026 Kapelka</span><span data-t="fMade">Made in Tashkent</span><button class="logo5" id="logo5" aria-label="Kapelka"><svg viewBox="0 0 77 40" width="44" height="24" aria-hidden="true"><g fill="currentColor"><rect x="1.2" y="10.56" width="5.2" height="16.87" rx="2.6"/><rect x="8.8" y="3.03" width="5.2" height="31.94" rx="2.6"/><rect x="16.4" y="1.01" width="5.2" height="35.97" rx="2.6"/><rect x="24" y="2.13" width="5.2" height="33.75" rx="2.6"/><rect x="31.6" y="6.03" width="5.2" height="25.93" rx="2.6"/><rect x="39.2" y="12.42" width="5.2" height="13.16" rx="2.6"/><rect x="46.8" y="16.4" width="5.2" height="5.2" rx="2.6"/><rect x="54.4" y="12.46" width="5.2" height="13.09" rx="2.6"/><rect x="62" y="9.51" width="5.2" height="18.98" rx="2.6"/><rect x="69.6" y="12.72" width="5.2" height="12.57" rx="2.6"/></g></svg></button></div>
+ <div class="fbot"><span>© 2026 Kapelka</span><span data-t="fMade">Made in Tashkent</span><div class="fctl"><button type="button" class="sw mtog" role="switch" aria-checked="false"><span data-t="calm">Calm mode</span><i></i></button><span class="eggs" id="eggs"></span></div><button class="logo5" id="logo5" aria-label="Kapelka"><svg viewBox="0 0 77 40" width="44" height="24" aria-hidden="true"><g fill="currentColor"><rect x="1.2" y="10.56" width="5.2" height="16.87" rx="2.6"/><rect x="8.8" y="3.03" width="5.2" height="31.94" rx="2.6"/><rect x="16.4" y="1.01" width="5.2" height="35.97" rx="2.6"/><rect x="24" y="2.13" width="5.2" height="33.75" rx="2.6"/><rect x="31.6" y="6.03" width="5.2" height="25.93" rx="2.6"/><rect x="39.2" y="12.42" width="5.2" height="13.16" rx="2.6"/><rect x="46.8" y="16.4" width="5.2" height="5.2" rx="2.6"/><rect x="54.4" y="12.46" width="5.2" height="13.09" rx="2.6"/><rect x="62" y="9.51" width="5.2" height="18.98" rx="2.6"/><rect x="69.6" y="12.72" width="5.2" height="12.57" rx="2.6"/></g></svg></button></div>
 </section>
 <div class="cur" id="cur" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status"></div>
@@ -471,20 +553,23 @@ body.loading .wrap,body.loading .bar{opacity:0}
 <script>
 {
 const T={
- en:{h1:"Every drop counts.",cta:"Get Kapelka",soon:"soon",lead:"Type what you spent the way you'd text a friend. Words become records, numbers become drops.",bal:"Spent this month",ph:"coffee 25k",unit:"sum",toast:"Kapelka is almost ready. Coming soon.",other:"Other",sec:"seconds",c1:"That's how long a spend takes to record.",zero:"Zero tables.",c3:"No columns to fill. No formulas. Kapelka sorts it out.",c4:"One account, wherever you are when you pay.",c5:"Every drop counts. Quietly.",soonL:"Coming soon",mH:"Your month, in pieces.",rH:"2 seconds. <b>Zero tables.</b>",kE:"Every finance app, so far",yE:"A year, drop by drop",yD:"records",yS:"12 months",yZ:"0 spreadsheets",kH1:"Columns. Formulas.<br><b>Every evening.</b>",kH2:"Or just write<br><b>“coffee 25k”.</b>",kS:"Scroll to drown it",mE:"December · 11 categories",nE:"Slang · k and mln · RU / UZ / EN",pE:"One record · three places · one second",gCols:["Date","Category","Amount","Note","Account","Month","Tag","Total"],rC:"The same coffee, recorded two ways. Watch the clocks, then watch the table.",tail:"And no table left to keep.",aH:"See where it goes. <b>Tap a slice.</b>",aC:"The month, drawn by category. No setup, no formulas.",aAll:"December",nH:"Write it the way <b>you say it.</b>",nC:"Slang, “k” and “mln”, yesterday, Uzbek or English. Write it the way you say it.",today:"today",yday:"yesterday",card:"Card",fH:"Every drop counts.",fC:"Move over the water. Tap to drip.",fMade:"Made in Tashkent",egg:"You found the rain. Every drop counts.",rA:"Spreadsheet",fDate:"Date",fCat:"Category",fAmt:"Amount",fAcc:"Account",fNote:"Note",fSave:"Save",vCat:"Cafe",vAcc:"Card",vNote:"coffee",done:"Recorded",again:"Race again",faster:"",demo:"In this demo:",zH:"Zero tables. <b>Watch this one go.</b>",zC:"Kapelka keeps the rows for you and shows you the month as it is.",zBack:"Back to the table",zAgain:"Break it again",pH:"Write in Telegram. <b>It's everywhere.</b>",pC:"One record, three places, the same second.",bot:"bot",rec:"Recorded",tgPh:["taxi 40k","lunch 60k","coffee 25k","groceries 180k"],sheet:[["09.12","Cafe","25 000","coffee"],["09.12","Transport","40 000","taxi"],["09.12","Food","60 000","lunch"],["08.12","Groceries","180 000","market"],["08.12","Cafe","32 000","latte"],["07.12","Transport","12 000","metro"],["07.12","Food","85 000","dinner"],["06.12","Groceries","95 000","bread, milk"]],order:"Put in order",shake:"Shake it up",ofm:"of the month",mon:"December",join:"Join the waitlist",emP:"your@email",emL:"Email",wlNote:"We'll write once, when Kapelka is ready.",wlOk:"Thanks! In this prototype the list isn't connected yet.",hold:"Hold to speak",pMonth:"December",pCafe:"Cafe",pTr:"Transport",pGr:"Groceries",pSal:"Salary",pO1:"Coffee",pO2:"Taxi",pO3:"Lunch",
+ en:{h1:"Every drop counts.",cta:"Get Kapelka",soon:"soon",lead:"Type what you spent the way you'd text a friend. Words become records, numbers become drops.",bal:"Spent this month",ph:"coffee 25k",unit:"sum",toast:"Kapelka is almost ready. Coming soon.",other:"Other",sec:"seconds",c1:"That's how long a spend takes to record.",zero:"Zero tables.",c3:"No columns to fill. No formulas. Kapelka sorts it out.",c4:"One account, wherever you are when you pay.",c5:"Every drop counts. Quietly.",soonL:"Coming soon",mH:"Your month, in pieces.",rH:"2 seconds. <b>Zero tables.</b>",kE:"Every finance app, so far",yE:"A year, drop by drop",yD:"records",yS:"12 months",yZ:"0 spreadsheets",kH1:"Columns. Formulas.<br><b>Every evening.</b>",kH2:"Or just write<br><b>“coffee 25k”.</b>",kS:"Scroll to drown it",mE:"December · 11 categories",nE:"Slang · k and mln · RU / UZ / EN",pE:"One record · three places · one second",gCols:["Date","Category","Amount","Note","Account","Month","Tag","Total"],rC:"The same coffee, recorded two ways. Watch the clocks, then watch the table.",tail:"And no table left to keep.",aH:"See where it goes. <b>Tap a slice.</b>",aC:"The month, drawn by category. No setup, no formulas.",aAll:"December",nH:"Write it the way <b>you say it.</b>",nC:"Slang, “k” and “mln”, yesterday, Uzbek or English. Write it the way you say it.",today:"today",yday:"yesterday",card:"Card",fH:"Every drop counts.",fC:"Move over the water. Tap to drip.",fMade:"Made in Tashkent",egg:"You found the rain. Every drop counts.",rA:"Spreadsheet",fDate:"Date",fCat:"Category",fAmt:"Amount",fAcc:"Account",fNote:"Note",fSave:"Save",vCat:"Cafe",vAcc:"Card",vNote:"coffee",done:"Recorded",again:"Race again",faster:"",demo:"In this demo:",zH:"Zero tables. <b>Watch this one go.</b>",zC:"Kapelka keeps the rows for you and shows you the month as it is.",zBack:"Back to the table",zAgain:"Break it again",pH:"Write in Telegram. <b>It's everywhere.</b>",pC:"One record, three places, the same second.",bot:"bot",rec:"Recorded",tgPh:["taxi 40k","lunch 60k","coffee 25k","groceries 180k"],sheet:[["09.12","Cafe","25 000","coffee"],["09.12","Transport","40 000","taxi"],["09.12","Food","60 000","lunch"],["08.12","Groceries","180 000","market"],["08.12","Cafe","32 000","latte"],["07.12","Transport","12 000","metro"],["07.12","Food","85 000","dinner"],["06.12","Groceries","95 000","bread, milk"]],order:"Put in order",shake:"Shake it up",ofm:"of the month",mon:"December",join:"Join the waitlist",emP:"your@email",emL:"Email",wlNote:"We'll write once, when Kapelka is ready.",wlOk:"Thanks! In this prototype the list isn't connected yet.",hold:"Hold to speak",pMonth:"December",pCafe:"Cafe",pTr:"Transport",pGr:"Groceries",pSal:"Salary",pO1:"Coffee",pO2:"Taxi",pO3:"Lunch",skBot:"Try the bot",skLeak:"Leak calculator",skCalm:"Calm mode",calm:"Calm mode",calmOn:"Calm mode on: less motion.",calmOff:"Motion is back.",tryT:"Try it: write <b>taxi 25 000</b> to the bot",tgL:"Message to the bot",tgP:"taxi 25 000",tgNo:"Didn't catch the amount. Try: <b>taxi 25 000</b>",tgOther:"Other, I'll learn this one",tgInc:"Income",lE:"Habit leak calculator",lH:"Small stuff? <b>Let's count it.</b>",lY:"Leaks out in a year",lM:"a month",lD:"a day",lT:"in 10 years",lN:"Kapelka won't ban your coffee. It just shows how many drops slip away, so you decide.",wk:"a week",mo:"a month",price:"each",habits:["Coffee to go","Taxi “it's close”","Food delivery","Subscriptions"],eggs:"Secrets found",eggDrop:"You squeezed the drop until it burst.",eggParty:"Kapelka says hi back. Party mode.",eggAll:"All secrets found. You're one of us.",secs:["Hero","Tables","Month","Year","Slang","Bot","Leaks","Kapelka","Pool"],themeL:"Theme",
   ex:["coffee 25k","taxi 40k lunch 60k","groceries 180k","flowers 120k","salary 9m"]},
- ru:{h1:"Каждая капля на счету.",cta:"Скачать Kapelka",soon:"скоро",lead:"Напишите, на что потратили, как написали бы другу. Слова станут записями, цифры — каплями.",bal:"Потрачено за месяц",ph:"кофе 25к",unit:"сум",toast:"Kapelka почти готова. Скоро.",other:"Другое",sec:"секунды",c1:"Столько занимает записать трату.",zero:"Ноль таблиц.",c3:"Никаких столбцов и формул. Kapelka разберётся сама.",c4:"Один аккаунт, где бы вы ни платили.",c5:"Каждая капля на счету. Тихо.",soonL:"Скоро",mH:"Ваш месяц по кусочкам.",rH:"2 секунды. <b>Ноль таблиц.</b>",kE:"Как ведут финансы до сих пор",yE:"Год, капля за каплей",yD:"записей",yS:"12 месяцев",yZ:"0 таблиц",kH1:"Столбцы. Формулы.<br><b>Каждый вечер.</b>",kH2:"Или просто напишите<br><b>«кофе 25к».</b>",kS:"Листайте, чтобы утопить",mE:"Декабрь · 11 категорий",nE:"Сленг · к и млн · RU / UZ / EN",pE:"Одна запись · три места · одна секунда",gCols:["Дата","Категория","Сумма","Заметка","Счёт","Месяц","Метка","Итого"],rC:"Один и тот же кофе, записанный двумя способами. Смотрите на часы, а потом на таблицу.",tail:"И никакой таблицы вести не нужно.",aH:"Куда уходят деньги. <b>Нажмите на долю.</b>",aC:"Месяц по категориям. Без настройки и формул.",aAll:"Декабрь",nH:"Пишите так, <b>как говорите.</b>",nC:"Сленг, «к» и «млн», «вчера», узбекский или английский. Пишите, как говорите.",today:"сегодня",yday:"вчера",card:"Карта",fH:"Каждая капля на счету.",fC:"Проведите над водой. Нажмите, чтобы капнуть.",fMade:"Сделано в Ташкенте",egg:"Вы нашли дождь. Каждая капля на счету.",rA:"Таблица",fDate:"Дата",fCat:"Категория",fAmt:"Сумма",fAcc:"Счёт",fNote:"Заметка",fSave:"Сохранить",vCat:"Кафе",vAcc:"Карта",vNote:"кофе",done:"Записано",again:"Ещё раз",faster:"",demo:"В этом примере:",zH:"Ноль таблиц. <b>Смотрите, как она исчезает.</b>",zC:"Kapelka ведёт строки за вас и показывает месяц таким, какой он есть.",zBack:"Вернуть таблицу",zAgain:"Разбить снова",pH:"Пишете в Telegram. <b>Видно везде.</b>",pC:"Одна запись, три места, одна и та же секунда.",bot:"бот",rec:"Записал",tgPh:["такси 40к","обед 60к","кофе 25к","продукты 180к"],sheet:[["09.12","Кафе","25 000","кофе"],["09.12","Транспорт","40 000","такси"],["09.12","Еда","60 000","обед"],["08.12","Продукты","180 000","базар"],["08.12","Кафе","32 000","латте"],["07.12","Транспорт","12 000","метро"],["07.12","Еда","85 000","ужин"],["06.12","Продукты","95 000","хлеб, молоко"]],order:"Разложить",shake:"Встряхнуть",ofm:"от месяца",mon:"Декабрь",join:"В лист ожидания",emP:"ваш@email",emL:"Почта",wlNote:"Напишем один раз, когда Kapelka будет готова.",wlOk:"Спасибо! В прототипе список пока не подключён.",hold:"Удерживайте и говорите",pMonth:"Декабрь",pCafe:"Кафе",pTr:"Транспорт",pGr:"Продукты",pSal:"Зарплата",pO1:"Кофе",pO2:"Такси",pO3:"Обед",
+ ru:{h1:"Каждая капля на счету.",cta:"Скачать Kapelka",soon:"скоро",lead:"Напишите, на что потратили, как написали бы другу. Слова станут записями, цифры — каплями.",bal:"Потрачено за месяц",ph:"кофе 25к",unit:"сум",toast:"Kapelka почти готова. Скоро.",other:"Другое",sec:"секунды",c1:"Столько занимает записать трату.",zero:"Ноль таблиц.",c3:"Никаких столбцов и формул. Kapelka разберётся сама.",c4:"Один аккаунт, где бы вы ни платили.",c5:"Каждая капля на счету. Тихо.",soonL:"Скоро",mH:"Ваш месяц по кусочкам.",rH:"2 секунды. <b>Ноль таблиц.</b>",kE:"Как ведут финансы до сих пор",yE:"Год, капля за каплей",yD:"записей",yS:"12 месяцев",yZ:"0 таблиц",kH1:"Столбцы. Формулы.<br><b>Каждый вечер.</b>",kH2:"Или просто напишите<br><b>«кофе 25к».</b>",kS:"Листайте, чтобы утопить",mE:"Декабрь · 11 категорий",nE:"Сленг · к и млн · RU / UZ / EN",pE:"Одна запись · три места · одна секунда",gCols:["Дата","Категория","Сумма","Заметка","Счёт","Месяц","Метка","Итого"],rC:"Один и тот же кофе, записанный двумя способами. Смотрите на часы, а потом на таблицу.",tail:"И никакой таблицы вести не нужно.",aH:"Куда уходят деньги. <b>Нажмите на долю.</b>",aC:"Месяц по категориям. Без настройки и формул.",aAll:"Декабрь",nH:"Пишите так, <b>как говорите.</b>",nC:"Сленг, «к» и «млн», «вчера», узбекский или английский. Пишите, как говорите.",today:"сегодня",yday:"вчера",card:"Карта",fH:"Каждая капля на счету.",fC:"Проведите над водой. Нажмите, чтобы капнуть.",fMade:"Сделано в Ташкенте",egg:"Вы нашли дождь. Каждая капля на счету.",rA:"Таблица",fDate:"Дата",fCat:"Категория",fAmt:"Сумма",fAcc:"Счёт",fNote:"Заметка",fSave:"Сохранить",vCat:"Кафе",vAcc:"Карта",vNote:"кофе",done:"Записано",again:"Ещё раз",faster:"",demo:"В этом примере:",zH:"Ноль таблиц. <b>Смотрите, как она исчезает.</b>",zC:"Kapelka ведёт строки за вас и показывает месяц таким, какой он есть.",zBack:"Вернуть таблицу",zAgain:"Разбить снова",pH:"Пишете в Telegram. <b>Видно везде.</b>",pC:"Одна запись, три места, одна и та же секунда.",bot:"бот",rec:"Записал",tgPh:["такси 40к","обед 60к","кофе 25к","продукты 180к"],sheet:[["09.12","Кафе","25 000","кофе"],["09.12","Транспорт","40 000","такси"],["09.12","Еда","60 000","обед"],["08.12","Продукты","180 000","базар"],["08.12","Кафе","32 000","латте"],["07.12","Транспорт","12 000","метро"],["07.12","Еда","85 000","ужин"],["06.12","Продукты","95 000","хлеб, молоко"]],order:"Разложить",shake:"Встряхнуть",ofm:"от месяца",mon:"Декабрь",join:"В лист ожидания",emP:"ваш@email",emL:"Почта",wlNote:"Напишем один раз, когда Kapelka будет готова.",wlOk:"Спасибо! В прототипе список пока не подключён.",hold:"Удерживайте и говорите",pMonth:"Декабрь",pCafe:"Кафе",pTr:"Транспорт",pGr:"Продукты",pSal:"Зарплата",pO1:"Кофе",pO2:"Такси",pO3:"Обед",skBot:"Попробовать бота",skLeak:"Калькулятор утечек",skCalm:"Спокойный режим",calm:"Спокойный режим",calmOn:"Спокойный режим: меньше движения.",calmOff:"Анимации вернулись.",tryT:"Попробуйте: напишите боту <b>такси 25 000</b>",tgL:"Сообщение боту",tgP:"такси 25 000",tgNo:"Не нашёл сумму. Попробуйте: <b>такси 25 000</b>",tgOther:"Другое, запомню эту категорию",tgInc:"Доход",lE:"Калькулятор утечек",lH:"Мелочи? <b>Давайте посчитаем.</b>",lY:"Утекает за год",lM:"в месяц",lD:"в день",lT:"за 10 лет",lN:"Kapelka не запрещает кофе. Она просто показывает, сколько капель утекает, а решаете вы.",wk:"в неделю",mo:"в месяц",price:"по",habits:["Кофе с собой","Такси «тут близко»","Доставка еды","Подписки"],eggs:"Найдено секретов",eggDrop:"Вы сжали каплю, и она лопнула.",eggParty:"Kapelka машет в ответ. Режим праздника.",eggAll:"Все секреты найдены. Вы свой.",secs:["Начало","Таблицы","Месяц","Год","Сленг","Бот","Утечки","Kapelka","Бассейн"],themeL:"Тема",
   ex:["кофе 25к","такси 40к обед 60к","продукты 180к","цветы 120к","зарплата 9 млн"]}};
 const CATS=[
- {k:["coffee","cafe","latte","кофе","кафе","капучино","латте"],en:"Cafe",ru:"Кафе",c:"--rose"},
- {k:["taxi","uber","bus","metro","такси","автобус","метро"],en:"Transport",ru:"Транспорт",c:"--sky"},
- {k:["lunch","dinner","food","обед","ужин","еда","завтрак"],en:"Food",ru:"Еда",c:"--peach"},
- {k:["groceries","market","bread","продукты","базар","хлеб"],en:"Groceries",ru:"Продукты",c:"--butter"},
+ {k:["coffee","cafe","latte","tea","kofe","кофе","кафе","капучино","латте","чай"],en:"Cafe",ru:"Кафе",c:"--rose"},
+ {k:["taxi","uber","bus","metro","yandex","benzin","taksi","такси","автобус","метро","бензин","яндекс"],en:"Transport",ru:"Транспорт",c:"--sky"},
+ {k:["lunch","dinner","food","delivery","pizza","obed","tushlik","обед","ужин","еда","завтрак","доставка","пицца","шаурма"],en:"Food",ru:"Еда",c:"--peach"},
+ {k:["groceries","market","bread","non","korzinka","продукты","базар","хлеб","нон","корзинка"],en:"Groceries",ru:"Продукты",c:"--butter"},
  {k:["salary","bonus","зарплата","зп","премия"],en:"Salary",ru:"Зарплата",c:"--mint",inc:1},
  {k:["gym","sport","зал","спорт"],en:"Sport",ru:"Спорт",c:"--lilac"},
  {k:["flowers","gift","цветы","подарок"],en:"Gifts",ru:"Подарки",c:"--lilac"},
- {k:["rent","home","аренда","квартира"],en:"Home",ru:"Дом",c:"--sand"}];
-const $=s=>document.querySelector(s),root=document.documentElement,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ {k:["rent","home","аренда","квартира","коммуналка"],en:"Home",ru:"Дом",c:"--sand"},
+ {k:["pharmacy","doctor","apteka","аптека","врач","лекарства"],en:"Health",ru:"Здоровье",c:"--mint"},
+ {k:["phone","internet","связь","интернет","телефон"],en:"Phone",ru:"Связь",c:"--sky"},
+ {k:["cinema","movie","netflix","spotify","кино","подписка","игры"],en:"Fun",ru:"Развлечения",c:"--lilac"}];
+const $=s=>document.querySelector(s),root=document.documentElement,sysReduce=matchMedia("(prefers-reduced-motion: reduce)").matches;let reduce=sysReduce||root.classList.contains("rm");
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let lang=store.get("kp-lang")||"en",spent=0,demo=true;
 const input=$("#input"),send=$("#send"),ledger=$("#ledger"),odo=$("#odo"),field=$("#field");
@@ -515,10 +600,10 @@ function renderOdo(n){const s=String(Math.round(Math.max(0,n)));
  odo.querySelector(".unit").textContent=T[lang].unit;odo.setAttribute("aria-label",fmt(n)+" "+T[lang].unit)}
 
 /* ---------- parsing ---------- */
-const MULT={k:1e3,"к":1e3,"тыс":1e3,m:1e6,mln:1e6,"млн":1e6};
-function parse(text){const out=[],re=/([^\d]*?)\s*(\d+(?:[.,]\d+)?)\s*(k|к|тыс|mln|млн|m)?(?=\s|$)/giu;let m;
+const MULT={k:1e3,"к":1e3,"тыс":1e3,ming:1e3,m:1e6,mln:1e6,"млн":1e6};
+function parse(text){const out=[],re=/([^\d]*?)\s*(\d{1,3}(?:[   ]\d{3})+|\d+(?:[.,]\d+)?)\s*(k|к|тыс|ming|mln|млн|m)?(?=\s|$)/giu;let m;
  while((m=re.exec(text))){const words=m[1].trim().toLowerCase();if(!words)continue;
-  const amt=parseFloat(m[2].replace(",","."))*(MULT[(m[3]||"").toLowerCase()]||1);
+  const amt=parseFloat(m[2].replace(/[ \u00a0\u202f]/g,"").replace(",","."))*(MULT[(m[3]||"").toLowerCase()]||1);
   const ci=CATS.findIndex(c=>c.k.some(k=>words.split(/\s+/).includes(k)));
   out.push({words,amt,ci,start:m.index,end:m.index+m[0].length})}
  return out}
@@ -534,6 +619,7 @@ let typeId=0;function typeOut(text,done){const id=++typeId;input.textContent="";
  (function step(){if(id!==typeId)return;if(i<text.length){input.textContent+=text[i++];syncSend();tick();setTimeout(step,reduce?0:45+Math.random()*55)}else{root.classList.remove("speaking");setTimeout(()=>{if(id===typeId)done()},reduce?0:420)}})()}
 
 function submit(){const text=input.textContent.trim(),recs=parse(text);
+ if(!recs.length&&/^(kapelka|капелька|капля|drop)[!.]*$/i.test(text)){input.textContent="";syncSend();partyTime();return}
  if(!recs.length){field.animate([{transform:"translateX(0)"},{transform:"translateX(-10px)"},{transform:"translateX(8px)"},{transform:"translateX(0)"}],{duration:300});return}
  field.classList.add("kick");setTimeout(()=>field.classList.remove("kick"),160);whoosh();
  input.innerHTML=[...text].map(ch=>`<span>${ch===" "?" ":ch.replace(/[<&]/g,c=>c==="<"?"&lt;":"&amp;")}</span>`).join("");
@@ -579,14 +665,14 @@ let sp=0,secIdx=0,pre=!reduce&&!seen,preStart=0;let secOff=[];const secHome=()=>
 const weak=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4||matchMedia("(prefers-reduced-data: reduce)").matches;if(weak)root.classList.add("lite");
 const coarse=matchMedia("(pointer:coarse)").matches;let Q=weak?.45:coarse?.5:.8;const QMIN=.32,QMAX=weak?.55:coarse?.7:1;let skip=false,fc=0,maxS=1,mDirty=true;
 function canvasSize(){const dpr=Math.min(devicePixelRatio||1,2),area=innerWidth*innerHeight>1.6e6?.8:1;S=Math.max(.35,dpr*Q*area);W=cv.width=Math.round(innerWidth*S);H=cv.height=Math.round(innerHeight*S);if(gl)gl.viewport(0,0,W,H)}
-function layout(){fpTop=$("#fpool").offsetTop;secOff=[...document.querySelectorAll(".slide")].map(e=>[e,e.offsetTop,e.offsetTop+e.offsetHeight]);if(typeof yrLayout==="function")yrLayout();if(typeof sinkLayout==="function")sinkLayout();maxS=document.documentElement.scrollHeight-innerHeight;mDirty=true}
+function layout(){fpTop=$("#fpool").offsetTop;if(typeof leakLayout==="function")leakLayout();secOff=[...document.querySelectorAll(".slide")].map(e=>[e,e.offsetTop,e.offsetTop+e.offsetHeight]);if(typeof yrLayout==="function")yrLayout();if(typeof sinkLayout==="function")sinkLayout();maxS=document.documentElement.scrollHeight-innerHeight;mDirty=true}
 function size(){canvasSize();
  baseR=main.r=Math.min(innerWidth,innerHeight)*(innerWidth<701?.13:.12);tails[0].r=main.r*.62;tails[1].r=main.r*.42;target=Math.max(target,innerHeight*.06);
  if(!main.x){[main.x,main.y]=home();tails.forEach(t=>{t.x=main.x;t.y=main.y})}root.style.setProperty("--ps",Math.min(1,innerHeight*(innerWidth<701?.5:.56)/580).toFixed(3));if(typeof sinkLayout==="function"&&gCells.length&&Math.abs(grid.dataset.w-innerWidth)>40){grid.dataset.w=innerWidth;gridBuild()}layout()}
 function spawn(x,y,r,money){drops.push({x,y,vx:(Math.random()-.5)*50,vy:money?-120-Math.random()*80:30,r:r||main.r*(.26+Math.random()*.12),money});if(drops.length>15)drops.shift()}
 let lastAuto=0;
 function step(dt,now){
- sp=Math.min(1,Math.max(0,scrollY/innerHeight));const rr=baseR*(1-.55*Math.min(1,sp*1.4));main.r+=(rr-main.r)*(1-Math.exp(-dt*6));tails[0].r=main.r*.62;tails[1].r=main.r*.42;
+ sp=Math.min(1,Math.max(0,scrollY/innerHeight));pourFx(dt,now);holdFx(dt,now);const rr=baseR*(1-.55*Math.min(1,sp*1.4))*(1+holdK*1.1);main.r+=(rr-main.r)*(1-Math.exp(-dt*6));tails[0].r=main.r*.62;tails[1].r=main.r*.42;
  if(!ptr.active||now-ptr.last>3500){const t=now/1000,[hx,hy]=home();ptr.x=hx+innerWidth*.05*Math.sin(t*.5);ptr.y=hy+innerHeight*.05*Math.sin(t*.8)}
  if(reduce){main.x=ptr.x;main.y=ptr.y}else{main.vx+=((ptr.x-main.x)*55-main.vx*10.5)*dt;main.vy+=((ptr.y-main.y)*55-main.vy*10.5)*dt;main.x+=main.vx*dt;main.y+=main.vy*dt}
  const a=1-Math.exp(-dt*9),b=1-Math.exp(-dt*5);tails[0].x+=(main.x-tails[0].x)*a;tails[0].y+=(main.y-tails[0].y)*a;tails[1].x+=(tails[0].x-tails[1].x)*b;tails[1].y+=(tails[0].y-tails[1].y)*b;
@@ -598,15 +684,18 @@ function step(dt,now){
 
 /* ---------- liquid: WebGL ---------- */
 const N=24;let gl=null,U={};
-const FS=`precision highp float;uniform vec3 b[${N}];uniform float lev,time,dark,R,nb,sc;uniform vec3 bg;
+const FS=`precision highp float;uniform vec3 b[${N}];uniform float lev,time,dark,R,nb,sc,top,vh,party;uniform vec3 bg;
 void main(){vec2 p=gl_FragCoord.xy/sc;float f=0.;vec2 g=vec2(0.);
 for(int i=0;i<${N};i++){if(float(i)>=nb)break;vec3 c=b[i];vec2 d=p-c.xy;float q=dot(d,d)+1.;float r2=c.z*c.z;f+=r2/q;g+=-2.*r2*d/(q*q);}
 float s=lev+6.*sin(p.x*.011+time*1.2)+4.*sin(p.x*.023-time*.8)-p.y;float fp=exp(s/26.);
 f+=fp;g+=fp/26.*vec2(6.*.011*cos(p.x*.011+time*1.2)+4.*.023*cos(p.x*.023-time*.8),-1.);
+if(top>1.){float a1=p.x*.0123+1.3+time*.15,a2=p.x*.0071+4.1-time*.1,s1=sin(a1),s2=sin(a2),q1=abs(s1),q2=abs(s2);
+float dr=.22+.9*pow(q1,6.)+.6*pow(q2,10.),ddr=5.4*pow(q1,5.)*sign(s1)*cos(a1)*.0123+6.*pow(q2,9.)*sign(s2)*cos(a2)*.0071;
+float fc=exp((p.y-vh-40.+top*dr)/26.);f+=fc;g+=fc/26.*vec2(top*ddr,1.);}
 float dist=(f-1.)/max(length(g),1e-4);float a=clamp(dist*sc*.9+.5,0.,1.);
 float h=sqrt(max(1.-1./max(f,1.),.0025));vec2 gh=g/(f*f)/(2.*h);vec3 n=normalize(vec3(-gh*R*1.1,1.));
 vec3 P0=vec3(.66,.80,1.),P1=vec3(.79,.74,1.),P2=vec3(1.,.72,.80),P3=vec3(1.,.77,.65),P4=vec3(.66,.90,.76);
-float hue=fract(p.x*.00055+p.y*.00035+time*.035+n.x*.22-n.y*.18)*5.;
+float hue=fract(p.x*.00055+p.y*.00035+time*.035+party+n.x*.22-n.y*.18)*5.;
 vec3 col=hue<1.?mix(P0,P1,hue):hue<2.?mix(P1,P2,hue-1.):hue<3.?mix(P2,P3,hue-2.):hue<4.?mix(P3,P4,hue-3.):mix(P4,P0,hue-4.);
 vec3 L=normalize(vec3(-.45,.6,.65));float dif=dot(n,L);vec3 Hh=normalize(L+vec3(0.,0.,1.));float sp=pow(max(dot(n,Hh),0.),80.);
 float rim=pow(1.-n.z,2.);col=col*(.78+.26*dif)+sp*.9-rim*mix(.10,.02,dark);
@@ -616,18 +705,18 @@ function initGL(){try{gl=cv.getContext("webgl",{antialias:false,alpha:false,powe
  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
  try{const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec2 v;void main(){gl_Position=vec4(v,0.,1.);}"));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
   const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const v=gl.getAttribLocation(pr,"v");gl.enableVertexAttribArray(v);gl.vertexAttribPointer(v,2,gl.FLOAT,false,0,0);
-  ["b","lev","time","dark","bg","R","nb","sc"].forEach(n=>U[n]=gl.getUniformLocation(pr,n));return true}catch(e){console.warn(e);gl=null;return false}}
+  ["b","lev","time","dark","bg","R","nb","sc","top","vh","party"].forEach(n=>U[n]=gl.getUniformLocation(pr,n));return true}catch(e){console.warn(e);gl=null;return false}}
 const arr=new Float32Array(N*3);
 const mqDark=matchMedia("(prefers-color-scheme: dark)");const isDark=()=>{const t=root.dataset.theme;return t?t==="dark":mqDark.matches};let fpTop=1e9;
 function draw(now){const dk=isDark(),put=(i,o,r)=>{arr[i*3]=o.x;arr[i*3+1]=innerHeight-o.y;arr[i*3+2]=r};arr.fill(0);
  put(0,main,main.r);put(1,tails[0],tails[0].r);put(2,tails[1],tails[1].r);const ds=drops.slice(-(N-3));ds.forEach((d,i)=>put(i+3,d,d.r));gl.uniform1f(U.nb,3+ds.length);
- gl.uniform3fv(U.b,arr);const fv=Math.min(1,Math.max(0,(innerHeight-(fpTop-scrollY))/innerHeight));gl.uniform1f(U.lev,((level*(1-sp)-40*sp)*(1-fv)+fv*(innerHeight*.3+rain))+sinkLv+yrLv);gl.uniform1f(U.sc,S);gl.uniform1f(U.time,(now-t0)/1000);gl.uniform1f(U.dark,dk?1:0);gl.uniform1f(U.R,main.r*.9);
+ gl.uniform3fv(U.b,arr);const fv=Math.min(1,Math.max(0,(innerHeight-(fpTop-scrollY))/innerHeight));gl.uniform1f(U.lev,((level*(1-sp)-40*sp)*(1-fv)+fv*(innerHeight*.3+rain))+sinkLv+yrLv+leakLv);gl.uniform1f(U.sc,S);gl.uniform1f(U.time,(now-t0)/1000);gl.uniform1f(U.dark,dk?1:0);gl.uniform1f(U.R,main.r*.9);gl.uniform1f(U.top,pourLv);gl.uniform1f(U.vh,innerHeight);gl.uniform1f(U.party,partyPh);
  dk?gl.uniform3f(U.bg,.067,.071,.078):gl.uniform3f(U.bg,.953,.953,.961);gl.drawArrays(gl.TRIANGLES,0,3)}
 let last=performance.now(),running=true;
 let qAcc=0,qN=0,qT=0,qUp=0;
 function adapt(ms,now){if(pre||ms>200)return;qAcc+=ms;qN++;if(qN<40)return;const avg=qAcc/qN;qAcc=qN=0;
  if(avg>19&&Q>QMIN){Q=Math.max(QMIN,Q*.82);canvasSize();qT=now}else if(avg>24&&!skip&&now-qT>1500){skip=true;root.classList.add("lite")}else if(avg<13&&Q<QMAX&&now-qT>4000&&qUp++<2){Q=Math.min(QMAX,Q*1.1);canvasSize();qT=now}}
-function frame(now){if(!running)return;const ms=now-last,dt=Math.min(.033,ms/1000);last=now;adapt(ms,now);step(dt,now);sinkFx();yrFx();curFx(dt);if(gl&&(!skip||(fc^=1)))draw(now);requestAnimationFrame(frame)}
+function frame(now){if(!running)return;const ms=now-last,dt=Math.min(.033,ms/1000);last=now;adapt(ms,now);step(dt,now);sinkFx();yrFx();leakFx(dt);curFx(dt);if(gl&&(!skip||(fc^=1)))draw(now);requestAnimationFrame(frame)}
 document.addEventListener("visibilitychange",()=>{running=!document.hidden;if(running){last=performance.now();requestAnimationFrame(frame)}});
 
 /* ---------- pointer ---------- */
@@ -645,13 +734,13 @@ function setLang(l){lang=l;store.set("kp-lang",l);root.lang=l;
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
  input.dataset.ph=T[l].ph;$("#chips").innerHTML=T[l].ex.map(e=>`<button class="chip glass">${e}</button>`).join("");
  document.querySelectorAll(".tile").forEach(t=>{const c=CATS[t.dataset.ci];t.querySelector(".cat b").textContent=c?c[l]:T[l].other});
- buildH1();renderOdo(spent);document.querySelectorAll(".ttl2,.month h2").forEach(splitW);document.querySelectorAll("[data-tp]").forEach(n=>n.placeholder=T[l][n.dataset.tp]);if(typeof gridBuild==="function"){gridBuild();if($("#s3").classList.contains("in"))pStart()}if(typeof mLabel==="function"&&mBuilt){mLabel();$("#go").textContent=mOrdered?T[l].shake:T[l].order;if(mOrdered)$("#msum").innerHTML=`<small>${T[l].mon}</small>−${fmt(MT)} ${T[l].unit}`}}
+ buildH1();renderOdo(spent);if(typeof leakBuild==="function"){leakBuild();dotsBuild();eggsRender()}document.querySelectorAll(".ttl2,.month h2").forEach(splitW);document.querySelectorAll("[data-tp]").forEach(n=>n.placeholder=T[l][n.dataset.tp]);if(typeof gridBuild==="function"){gridBuild();if($("#s3").classList.contains("in"))pStart()}if(typeof mLabel==="function"&&mBuilt){mLabel();$("#go").textContent=mOrdered?T[l].shake:T[l].order;if(mOrdered)$("#msum").innerHTML=`<small>${T[l].mon}</small>−${fmt(MT)} ${T[l].unit}`}}
 document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{setLang(b.dataset.lang);tick()});
 const toast=$("#toast");$("#cta").onclick=()=>{toast.textContent=T[lang].toast;toast.classList.add("on");pop(2);clearTimeout(toast.t);toast.t=setTimeout(()=>toast.classList.remove("on"),2400)};
 
 /* quiet slides */
 const slides=[...document.querySelectorAll(".slide")];
-const io=new IntersectionObserver(es=>es.forEach(e=>{const s=e.target;if(e.isIntersecting){s.classList.add("in");splash();if(s.id==="month")monthIn();tone(520+slides.indexOf(s)*110,520+slides.indexOf(s)*110,.25,"sine",.03);if(s.id==="nl")mqIn();if(s.id==="s3")pStart()}else{s.classList.remove("in","dissolve");if(s.id==="month")monthOut();if(s.id==="nl")mqOut();if(s.id==="s3")pStop()}}),{threshold:.55});
+const io=new IntersectionObserver(es=>es.forEach(e=>{const s=e.target;if(e.isIntersecting){s.classList.add("in");splash();trackOnce("view-"+s.id);if(s.id==="month")monthIn();tone(520+slides.indexOf(s)*110,520+slides.indexOf(s)*110,.25,"sine",.03);if(s.id==="nl")mqIn();if(s.id==="s3")pStart()}else{s.classList.remove("in","dissolve");if(s.id==="month")monthOut();if(s.id==="nl")mqOut();if(s.id==="s3")pStop()}}),{threshold:.55});
 slides.forEach(s=>{if(s.id!=="s1"&&s.id!=="yr")io.observe(s)});
 const prog=$("#prog");addEventListener("scroll",()=>{if(scrollY<innerHeight)mDirty=true;prog.style.transform=`scaleX(${maxS>0?Math.min(1,scrollY/maxS):0})`},{passive:true});
 document.querySelectorAll("[data-soon]").forEach(b=>b.onclick=()=>$("#cta").click());
@@ -684,7 +773,7 @@ let lastSp=0;function mSplash(b){const now=performance.now();if(reduce||now-last
 function knock(size,v){const now=performance.now();if(now-lastK<45)return;lastK=now;tone(Math.max(120,520-size*1.2),Math.max(60,260-size*.6),.1,"triangle",Math.min(.12,v/9000))}
 function mBuild(){msec.querySelectorAll(".mt").forEach(n=>n.remove());mW=msec.clientWidth;mH=msec.clientHeight;const k=Math.sqrt(mW*mH*(mW<640?.2:.24)/MT);
  $("#mbgN").textContent="−"+fmt(MT);MB=MD.map((d,i)=>{const sz=Math.max(mW<640?46:64,Math.sqrt(d[2])*k),el=document.createElement("div");el.className="mt"+(sz<92?" small":sz<124?" mid":"");el.style.cssText=`width:${sz}px;height:${sz}px;background:${d[3]};--s:${sz}px`;
-  el.innerHTML=`<b></b><div><span>${sz<92?fmt(d[2]/1000)+"k":fmt(d[2])}</span><br><em></em></div>`;msec.append(el);const b={el,d,w:sz,h:sz,x:mW*(.1+((i*.618)%1)*.8),y:-sz-i*120,vx:(Math.random()-.5)*200,vy:0,rot:0,drag:false};mBind(b);return b});mLabel();mBuilt=true}
+  el.innerHTML=`<b></b><div><span>${sz<92?fmt(d[2]/1000)+"k":fmt(d[2])}</span><br><em></em></div>`;msec.append(el);const b={el,d,w:sz,h:sz,x:mW*(.1+((i*.618)%1)*.8),y:-sz-i*120,vx:(Math.random()-.5)*200,vy:0,rot:0,drag:false};el.tabIndex=0;el.setAttribute("role","button");el.setAttribute("aria-label",d[0]+" "+fmt(d[2]));el.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;e.preventDefault();if(mOrdered)mRelease();b.vy=-1400-Math.random()*600;b.vx=(Math.random()-.5)*900;mWake();knock(b.w,1200)});mBind(b);return b});mLabel();mBuilt=true}
 function mLabel(){MB.forEach(b=>{b.el.querySelector("b").textContent=lang==="ru"?b.d[1]:b.d[0];b.el.querySelector("em").textContent=Math.round(b.d[2]/MT*100)+"% "+T[lang].ofm})}
 function mStep(dt){if(mOrdered)return;const G=2600,RE=.18;
  MB.forEach(b=>{if(b.drag)return;b.vy+=G*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;const hw=b.w/2,hh=b.h/2;if(b.y+hh>mH){if(b.vy>220)knock(b.w,b.vy);if(b.vy>1100)mSplash(b);b.y=mH-hh;b.vy*=-RE;b.vx*=.86}if(b.x-hw<0){b.x=hw;b.vx*=-.4}if(b.x+hw>mW){b.x=mW-hw;b.vx*=-.4}});
@@ -754,7 +843,7 @@ const NL=[["кофе 25к",[["Кафе","#ffd6e0"],["−25 000"],["today"]]],["�
  ["non 5 ming",[["Продукты","#fbefb3"],["−5 000"]]],["lunch 60k",[["Еда","#ffdcc8"],["−60 000"]]],["обед 45 000",[["Еда","#ffdcc8"],["−45 000"]]],["flowers 120k",[["Подарки","#ffd6e0"],["−120 000"]]],["benzin 200 ming",[["Транспорт","#cfe3ff"],["−200 000"]]],["latte 32k",[["Кафе","#ffd6e0"],["−32 000"]]]];
 const NLX={"Кафе":"Cafe","Транспорт":"Transport","Зарплата":"Salary","Еда":"Food","Продукты":"Groceries","Подарки":"Gifts"};
 const mq=$("#mq"),tk=$("#ticket");let MQ=[],mqOn=false,mqLast=0,mqV=0,mqSY=0,mqAuto=0,mqHot=null;
-function mqBuild(){const sets=[[0,3,6,9],[1,4,7,10],[2,5,8,11]];mq.innerHTML=sets.map((ix,r)=>{const one=ix.map(i=>`<span class="ph" data-i="${i}">${NL[i][0]}</span>`).join("");return `<div class="mqr ${r===1?"s":"o"}">${one+one}</div>`}).join("");
+function mqBuild(){const sets=[[0,3,6,9],[1,4,7,10],[2,5,8,11]];mq.innerHTML=sets.map((ix,r)=>{const one=k=>ix.map(i=>`<span class="ph" data-i="${i}"${k?' role="button" tabindex="0"':' aria-hidden="true"'}>${NL[i][0]}</span>`).join("");return `<div class="mqr ${r===1?"s":"o"}">${one(1)+one(0)}</div>`}).join("");
  MQ=[...mq.children].map((el,r)=>{const w=el.scrollWidth/2,dir=r===1?1:-1,sp=r===1?38:54,kf=dir<0?[{transform:"translate3d(0,0,0)"},{transform:`translate3d(${-w}px,0,0)`}]:[{transform:`translate3d(${-w}px,0,0)`},{transform:"translate3d(0,0,0)"}];
   const a=el.animate(kf,{duration:w/sp*1000,iterations:Infinity});a.currentTime=Math.random()*w/sp*1000;if(reduce)a.pause();else if(!mqOn)a.pause();return{el,a,w}})}
 let mqRate=1;function mqSetRate(v){if(Math.abs(v-mqRate)<.05)return;mqRate=v;MQ.forEach(r=>r.a.updatePlaybackRate?r.a.updatePlaybackRate(v):r.a.playbackRate=v)}
@@ -775,17 +864,29 @@ function mqOut(){mqOn=false;mqHide();MQ.forEach(r=>r.a.pause())}
 /* slide: one message in Telegram shows up everywhere */
 let pT=[],pN=0,pBal=1245000;
 const PC={"Transport":"#cfe3ff","Транспорт":"#cfe3ff","Food":"#ffdcc8","Еда":"#ffdcc8","Cafe":"#ffd6e0","Кафе":"#ffd6e0","Groceries":"#fbefb3","Продукты":"#fbefb3"};
-function pSeed(){const L=T[lang],seed=L.sheet.slice(3,6);const html=seed.map(r=>`<div class="row"><i style="background:${PC[r[1]]}"></i><span>${r[3]}</span><b>−${r[2]}</b></div>`).join("");$("#maList").innerHTML=html;$("#ioList").innerHTML=html;$("#chat").innerHTML="";$("#tgIn").textContent="";pBal=1245000;$("#maBal").textContent=$("#ioBal").textContent="−"+fmt(pBal)}
+function pSeed(){const L=T[lang],seed=L.sheet.slice(3,6);const html=seed.map(r=>`<div class="row"><i style="background:${PC[r[1]]}"></i><span>${r[3]}</span><b>−${r[2]}</b></div>`).join("");$("#maList").innerHTML=html;$("#ioList").innerHTML=html;$("#chat").innerHTML="";tgIn.value="";pBal=1245000;$("#maBal").textContent=$("#ioBal").textContent="−"+fmt(pBal)}
 function pStop(){pT.forEach(clearTimeout);pT=[]}
-function pStart(){pStop();pSeed();pCycle()}
-function pCycle(){const L=T[lang],ph=L.tgPh[pN%L.tgPh.length],r=parse(ph)[0];pN++;if(!r)return;const at=(ms,f)=>pT.push(setTimeout(f,reduce?0:ms));const cat=CATS[r.ci],cn=cat?cat[lang]:L.other;
- [...ph].forEach((c,i)=>at(300+i*90,()=>{$("#tgIn").textContent+=c;tick()}));let t=300+ph.length*90+300;
- at(t,()=>{$("#tgIn").textContent="";const m=document.createElement("div");m.className="msg me";m.textContent=ph;$("#chat").append(m);whoosh();trim();beams(PC[cn]||"#c9b8ff")});
- at(t+350,()=>{const d=document.createElement("div");d.className="msg bot dots";d.textContent="•••";d.id="dots";$("#chat").append(d);trim()});
- at(t+1000,()=>{$("#dots")?.remove();const m=document.createElement("div");m.className="msg bot";m.innerHTML=`${L.rec}: <b></b> −${fmt(r.amt)}`;m.querySelector("b").textContent=cn;$("#chat").append(m);trim();
-  ["#maList","#ioList"].forEach(id=>{const row=document.createElement("div");row.className="row new";row.innerHTML=`<i style="background:${PC[cn]||"#e6e6ea"}"></i><span></span><b>−${fmt(r.amt)}</b>`;row.querySelector("span").textContent=r.words;$(id).prepend(row);while($(id).children.length>4)$(id).lastChild.remove()});
-  pBal+=r.amt;["#maBal","#ioBal"].forEach(id=>{const b=$(id);b.textContent="−"+fmt(pBal);b.classList.add("flash");setTimeout(()=>b.classList.remove("flash"),600)});plip();buzz(8)});
- at(t+3200,pCycle)}
+function pStart(){pStop();if(pUser)return;pSeed();pCycle()}
+function pCycle(){const L=T[lang],ph=L.tgPh[pN%L.tgPh.length];pN++;const at=(ms,f)=>pT.push(setTimeout(f,reduce?0:ms));
+ [...ph].forEach((c,i)=>at(300+i*90,()=>{if(pUser)return;tgIn.value+=c;tick()}));const t=300+ph.length*90+300;
+ at(t,()=>{if(pUser)return;tgIn.value="";pSend(ph,false)});at(t+3200,()=>{if(!pUser)pCycle()})}
+/* the live bot: one message, the drop sorts every amount into its category */
+function pSend(ph,user){const L=T[lang],recs=parse(ph),at=(ms,f)=>pT.push(setTimeout(f,reduce?0:ms));
+ const m=document.createElement("div");m.className="msg me";m.textContent=ph;$("#chat").append(m);whoosh();trim();
+ const look=recs.map(r=>{const c=CATS[r.ci];return{r,c,col:c?`var(${c.c})`:"var(--mist)",name:c?c[lang]:L.other,sg:c&&c.inc?"+":"−"}});
+ if(look.length)beams(look[0].col);
+ let dEl=null;at(350,()=>{dEl=document.createElement("div");dEl.className="msg bot dots";dEl.textContent="•••";$("#chat").append(dEl);trim()});
+ at(1000,()=>{dEl?.remove();const b=document.createElement("div");b.className="msg bot";
+  if(!look.length){b.innerHTML=L.tgNo;$("#chat").append(b);trim();tone(300,220,.15,"triangle",.04);return}
+  b.innerHTML=look.map(x=>`${L.rec}: <span class="cchip" style="background:${x.col}"></span> <b style="white-space:nowrap">${x.sg}${fmt(x.r.amt)}</b>${x.c?"":`<br><small>${L.tgOther}</small>`}`).join("<br>");
+  b.querySelectorAll(".cchip").forEach((n,i)=>n.textContent=look[i].name);$("#chat").append(b);trim();
+  look.forEach(x=>{["#maList","#ioList"].forEach(id=>{const row=document.createElement("div");row.className="row new";row.innerHTML=`<i style="background:${x.col}"></i><span></span><b>${x.sg}${fmt(x.r.amt)}</b>`;row.querySelector("span").textContent=x.r.words;$(id).prepend(row);while($(id).children.length>4)$(id).lastChild.remove()});if(x.sg==="−")pBal+=x.r.amt});
+  ["#maBal","#ioBal"].forEach(id=>{const e=$(id);e.textContent="−"+fmt(pBal);e.classList.add("flash");setTimeout(()=>e.classList.remove("flash"),600)});plip();buzz(8);
+  if(user&&!reduce){const r=b.getBoundingClientRect();for(let i=0;i<5;i++){spawn(r.left+r.width*(.2+i*.15),r.top+r.height/2,baseR*(.06+Math.random()*.06),true);const d=drops[drops.length-1];d.vy=-380-Math.random()*300}}})}
+const tgIn=$("#tgIn"),tgSend=$("#tgSend");let pUser=false;
+tgIn.addEventListener("focus",()=>{if(pUser)return;pUser=true;tgIn.value="";tgSend.disabled=true});
+tgIn.addEventListener("input",()=>{tgSend.disabled=!tgIn.value.trim()});
+$("#tgForm").addEventListener("submit",e=>{e.preventDefault();const v=tgIn.value.trim().slice(0,80);if(!v)return;pUser=true;tgIn.value="";tgSend.disabled=true;pSend(v,true);trackOnce("bot-try")});
 function beams(c){if(reduce)return;const a=$(".tg").getBoundingClientRect(),from=[a.left+a.width*.5,a.top+a.height*.6];
  (innerWidth<701?[".ios"]:[".ma",".ios"]).forEach((sel,i)=>{const d=$(sel),r=d.getBoundingClientRect(),to=[r.left+r.width/2,r.top+r.height*.4],b=document.createElement("i");b.className="beam";b.style.setProperty("--c",c);document.body.append(b);
   const mx=(from[0]+to[0])/2,my=Math.min(from[1],to[1])-innerHeight*.18;b.animate([{transform:`translate(${from[0]}px,${from[1]}px) scale(.4)`},{transform:`translate(${mx}px,${my}px) scale(1.3)`,offset:.5},{transform:`translate(${to[0]}px,${to[1]}px) scale(.6)`,opacity:.2}],{duration:620+i*140,easing:"cubic-bezier(.45,0,.3,1)"}).onfinish=()=>{b.remove();d.classList.remove("hit");void d.offsetWidth;d.classList.add("hit")}})}
@@ -799,13 +900,92 @@ fpool.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;sp
 $("#logo5").onclick=()=>{knocks++;clearTimeout(knockT);knockT=setTimeout(()=>knocks=0,1500);tone(600+knocks*120,700+knocks*120,.1,"triangle",.05);buzz(6);
  if(knocks>=5){knocks=0;for(let i=0;i<24;i++)setTimeout(()=>{spawn(Math.random()*innerWidth,-20,baseR*(.08+Math.random()*.12),false);if(i%3==0)plip()},reduce?0:i*70);
   let k=0;const up=setInterval(()=>{rain=Math.min(innerHeight*.25,rain+innerHeight*.01);if(++k>25)clearInterval(up)},70);setTimeout(()=>{const dn=setInterval(()=>{rain=Math.max(0,rain-innerHeight*.006);if(!rain)clearInterval(dn)},70)},4000);
-  toast.textContent=T[lang].egg;toast.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>toast.classList.remove("on"),3200);buzz([20,40,20,40,60])}};
+  egg("rain",T[lang].egg);buzz([20,40,20,40,60])}};
 
 /* finale: phone tilts toward the pointer, waitlist form */
 const phone=$("#phone"),s4=$("#s4");
 s4.addEventListener("pointermove",e=>{if(reduce)return;const r=phone.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/innerWidth,y=(e.clientY-(r.top+r.height/2))/innerHeight;phone.style.transform=`rotateY(${x*28}deg) rotateX(${-y*22}deg)`});
 s4.addEventListener("pointerleave",()=>phone.style.transform="");
-$("#wl").addEventListener("submit",e=>{e.preventDefault();buzz([10,30,10]);tone(660,990,.3,"sine",.05);toast.textContent=T[lang].wlOk;toast.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>toast.classList.remove("on"),3000)});
+$("#wl").addEventListener("submit",e=>{e.preventDefault();track("waitlist");buzz([10,30,10]);tone(660,990,.3,"sine",.05);toast.textContent=T[lang].wlOk;toast.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>toast.classList.remove("on"),3000)});
+/* ---------- analytics: GoatCounter, no cookies; stays off until GC is set ---------- */
+const GC="";const gcQ=[],gcSent=new Set();
+function track(ev){if(!GC)return;const g=window.goatcounter;if(g&&g.count){try{g.count({path:ev,title:ev,event:true})}catch(e){}}else if(gcQ.length<30)gcQ.push(ev)}
+function trackOnce(ev){if(gcSent.has(ev))return;gcSent.add(ev);track(ev)}
+if(GC)addEventListener("load",()=>{const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";sc.dataset.goatcounter=`https://${GC}.goatcounter.com/count`;sc.onload=()=>setTimeout(()=>gcQ.splice(0).forEach(track),300);document.head.append(sc)});
+let depth=0;
+
+/* ---------- toast + secrets ---------- */
+function showToast(msg,ms){toast.textContent=msg;toast.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>toast.classList.remove("on"),ms||2400)}
+const EGGS=["rain","drop","party"];const found=new Set((store.get("kp-eggs")||"").split(",").filter(x=>EGGS.includes(x)));
+function eggsRender(){$("#eggs").innerHTML=`${T[lang].eggs}: <b>${found.size}/${EGGS.length}</b>`}
+function egg(k,msg){const fresh=!found.has(k);found.add(k);store.set("kp-eggs",[...found].join(","));eggsRender();if(fresh)track("egg-"+k);
+ showToast(msg+(fresh&&found.size===EGGS.length?" "+T[lang].eggAll:` · ${found.size}/${EGGS.length}`),3600)}
+
+/* ---------- liquid pours between blocks: drips hang from the top while a border passes ---------- */
+let pourLv=0,lastPourDrip=0,party=0,partyPh=0;
+function pourFx(dt,now){party=Math.max(0,party-dt*.12);partyPh+=dt*party*.9;let t=0;
+ if(!reduce&&!pre)for(const o of secOff){const id=o[0].id;if(id==="s1"||id==="yr")continue;const u=(o[1]-scrollY)/innerHeight;if(u>0&&u<1){const v=Math.sin(Math.PI*u);t=Math.max(t,v*v)}}
+ const tgt=innerHeight*.34*t;pourLv+=(tgt-pourLv)*(1-Math.exp(-dt*6));if(pourLv<1.5)pourLv=0;
+ if(pourLv>innerHeight*.14&&now-lastPourDrip>(coarse?300:170)){lastPourDrip=now;spawn(innerWidth*(.05+Math.random()*.9),pourLv*(.6+Math.random()*.6),baseR*(.05+Math.random()*.07),false)}}
+function partyTime(){party=1;egg("party",T[lang].eggParty);for(let i=0;i<10;i++)setTimeout(()=>{spawn(main.x,main.y,baseR*(.08+Math.random()*.1),true);const d=drops[drops.length-1];d.vx=(Math.random()-.5)*700;d.vy=-700-Math.random()*500;pop(i%5)},reduce?0:i*90)}
+
+/* ---------- secret: press and hold the drop, it swells and bursts ---------- */
+let hold=null,holdK=0;
+addEventListener("pointerdown",e=>{if(e.button>0||pre)return;if(e.target.closest&&e.target.closest("button,a,input,label,textarea,form,[contenteditable],.mt,.ph,.dev,.tile,.hb,.lres,.chip"))return;
+ if(Math.hypot(e.clientX-main.x,e.clientY-main.y)>main.r*1.15)return;hold={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),n:0}},{passive:true});
+addEventListener("pointermove",e=>{if(hold&&e.pointerId===hold.id&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)>40)hold=null},{passive:true});
+addEventListener("pointerup",()=>hold=null);addEventListener("pointercancel",()=>hold=null);
+function holdFx(dt,now){if(!hold){holdK=Math.max(0,holdK-dt*3);return}const k=Math.min(1,(now-hold.t-150)/1400);if(k<=0)return;holdK=k;
+ const n=Math.floor(k*8);if(n>hold.n){hold.n=n;tone(300+n*70,320+n*70,.08,"sine",.04);buzz(5)}if(k>=1){hold=null;burst()}}
+function burst(){holdK=0;main.r=baseR*.25;for(let i=0;i<18;i++){const a=i/18*Math.PI*2,v=500+Math.random()*500;spawn(main.x,main.y,baseR*(.07+Math.random()*.1),i%3===0);const d=drops[drops.length-1];d.vx=Math.cos(a)*v;d.vy=Math.sin(a)*v-300}
+ [523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,f*1.5,.2,"sine",.06),i*60));buzz([30,30,60]);egg("drop",T[lang].eggDrop)}
+
+/* ---------- theme: a drop spills the other colour over the page ---------- */
+const thm=$("#thm"),metaTC=document.querySelectorAll("meta[name=theme-color]");
+function themeIcon(){const d=isDark();thm.querySelector(".fill").style.transform=d?"translateY(-12px)":"none";thm.setAttribute("aria-pressed",d);thm.setAttribute("aria-label",T[lang].themeL)}
+function setTheme(t){root.dataset.theme=t;store.set("kp-theme",t);metaTC.forEach(m=>m.content=t==="dark"?"#111113":"#f2f2f4");themeIcon()}
+thm.onclick=()=>{const t=isDark()?"light":"dark",r=thm.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;tone(t==="dark"?520:780,t==="dark"?260:1200,.35,"sine",.05);buzz(10);track("theme-"+t);
+ for(let i=0;i<5;i++){spawn(x,y+8,baseR*(.05+Math.random()*.05),false);const d=drops[drops.length-1];d.vx=(Math.random()-.5)*400;d.vy=-200-Math.random()*300}
+ if(reduce||!document.startViewTransition){setTheme(t);return}
+ const R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+ document.startViewTransition(()=>setTheme(t)).ready.then(()=>root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:850,easing:"cubic-bezier(.7,0,.2,1)",pseudoElement:"::view-transition-new(root)"})).catch(()=>{})};
+mqDark.addEventListener("change",themeIcon);
+
+/* ---------- calm mode: the page's own "reduce motion" switch ---------- */
+function setCalm(on,user){reduce=on||sysReduce;root.classList.toggle("rm",on);if(user)store.set("kp-motion",on?"0":"1");
+ document.querySelectorAll(".sw.mtog").forEach(b=>b.setAttribute("aria-checked",reduce));if(MQ.length)MQ.forEach(r=>reduce?r.a.pause():mqOn&&r.a.play());if(reduce){mq.style.transform="";cur.classList.remove("on")}}
+document.querySelectorAll(".mtog").forEach(b=>b.onclick=()=>{const on=!root.classList.contains("rm");setCalm(on,true);showToast(on?T[lang].calmOn:T[lang].calmOff,2200);track("calm-"+(on?"on":"off"))});
+
+/* ---------- section dots: where am I, jump anywhere (keyboard too) ---------- */
+const dotsEl=$("#dots");let dotIds=[],dotCur=-1,dotQ=0;
+function dotsBuild(){dotIds=["hero",...slides.map(s=>s.id)];dotsEl.setAttribute("aria-label",lang==="ru"?"Разделы":"Sections");dotsEl.innerHTML=dotIds.map((id,i)=>`<button type="button" data-go="${id}"><i></i><span>${T[lang].secs[i]||id}</span></button>`).join("");dotCur=-1;dotsFx()}
+dotsEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const el=document.getElementById(b.dataset.go);scrollTo({top:el.offsetTop,behavior:reduce?"auto":"smooth"});tick()});
+function dotsFx(){dotQ=0;const y=scrollY+innerHeight*.5;let k=0;secOff.forEach(o=>{if(o[1]<=y)k=dotIds.indexOf(o[0].id)});
+ dotsEl.classList.toggle("on",scrollY>innerHeight*.5);if(k!==dotCur){dotCur=k;[...dotsEl.children].forEach((b,i)=>b.setAttribute("aria-current",i===k))}
+ const pct=maxS>0?scrollY/maxS*100:0;for(const m of [25,50,75,100])if(pct>=m-1&&depth<m){depth=m;track("scroll-"+m)}}
+addEventListener("scroll",()=>{if(!dotQ)dotQ=requestAnimationFrame(dotsFx)},{passive:true});
+mq.addEventListener("focusin",e=>{const p=e.target.closest(".ph");if(p){mqHot=null;mqShow(p)}});
+mq.addEventListener("keydown",e=>{const p=e.target.closest(".ph");if(p&&(e.key==="Enter"||e.key===" ")){e.preventDefault();mqHot=null;mqShow(p)}});
+
+/* ---------- habit leak calculator ---------- */
+const IC={cup:'<path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h2a2 2 0 0 1 0 4h-2M8 3.5v2M11.5 3.5v2"/>',car:'<path d="M5 16v-5l2-5h10l2 5v5zM5 16v2.5M19 16v2.5M5 11h14"/><circle cx="8.5" cy="13.5" r=".8"/><circle cx="15.5" cy="13.5" r=".8"/>',bag:'<path d="M6 8h12l-1 12H7zM9 8a3 3 0 0 1 6 0"/>',play:'<rect x="3" y="5" width="18" height="13" rx="3"/><path d="M10.5 9l4.5 2.5-4.5 2.5z"/>'};
+const HB=[{ic:"cup",c:"--rose",n:5,max:14,wk:1,price:25000},{ic:"car",c:"--sky",n:4,max:14,wk:1,price:30000},{ic:"bag",c:"--peach",n:2,max:10,wk:1,price:70000},{ic:"play",c:"--lilac",n:3,max:10,wk:0,price:50000}];
+const habits=$("#habits"),lyear=$("#lyear"),jar=$("#jar"),leakS=$("#leak");let leakY=0,leakShown=0,leakT=0,leakTop=0,leakH=1,lastLeakDrop=0;
+function leakLayout(){leakTop=leakS.offsetTop;leakH=leakS.offsetHeight}
+function leakBuild(){const L=T[lang];habits.innerHTML=HB.map((h,i)=>{const per=h.wk?L.wk:L.mo;return `<div class="hb glass"><header><span class="ic" style="background:var(${h.c})"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[h.ic]}</svg></span><b>${L.habits[i]}</b></header><div class="q"><span>${h.n}</span><small>× ${per}</small></div><input class="rng" type="range" min="0" max="${h.max}" step="1" value="${h.n}" data-i="${i}" aria-label="${L.habits[i]}, ${per}" style="--c:var(${h.c})"><label class="pr">${L.price} <input inputmode="numeric" enterkeyhint="done" data-p="${i}" value="${fmt(h.price)}" aria-label="${L.habits[i]}: ${L.price}"> ${L.unit}</label></div>`}).join("");leakCalc()}
+function leakCalc(){leakY=HB.reduce((a,h)=>a+h.n*h.price*(h.wk?52:12),0);const u=T[lang].unit;
+ const fc=v=>v>=1e6?(v/1e6).toFixed(v>=1e8?0:1).replace(".",",")+(lang==="ru"?" млн":" mln"):fmt(v);$("#lmon").textContent=fc(leakY/12);$("#lday").textContent=fc(leakY/365);$("#lten").textContent=fc(leakY*10);jar.style.setProperty("--j",(.3+Math.min(1,leakY/40e6)*1.3).toFixed(2));
+ habits.querySelectorAll(".rng").forEach(r=>r.style.setProperty("--p",(r.value/r.max*100)+"%"));
+ cancelAnimationFrame(leakT);const from=leakShown,t0=performance.now(),paint=v=>{leakShown=v;lyear.innerHTML=`${fmt(v)}<small>${u}</small>`};
+ if(reduce){paint(leakY);return}(function run(now){const k=Math.min(1,(now-t0)/600),e=1-Math.pow(1-k,3);paint(from+(leakY-from)*e);if(k<1)leakT=requestAnimationFrame(run)})(t0)}
+habits.addEventListener("input",e=>{const r=e.target;if(r.dataset.i){const h=HB[+r.dataset.i];h.n=+r.value;r.closest(".hb").querySelector(".q span").textContent=h.n;tick()}else if(r.dataset.p){const v=parseInt(r.value.replace(/\D/g,""),10);HB[+r.dataset.p].price=Math.min(9e6,isNaN(v)?0:v)}else return;
+ leakCalc();trackOnce("calc-used");const now=performance.now();if(!reduce&&now-lastLeakDrop>120){lastLeakDrop=now;spawn(innerWidth*(.1+Math.random()*.8),-20,baseR*(.07+Math.random()*.08),true)}});
+habits.addEventListener("change",e=>{const r=e.target;if(r.dataset.p)r.value=fmt(HB[+r.dataset.p].price)});
+habits.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.p)e.target.blur()});
+function leakFx(dt){const c=(leakTop+leakH/2-scrollY-innerHeight/2)/innerHeight,vis=Math.max(0,1-Math.abs(c)*1.8),tgt=innerHeight*.3*Math.min(1,leakY/40e6)*vis;leakLv+=(tgt-leakLv)*(1-Math.exp(-dt*4))}
+let leakLv=0;
+
+setCalm(root.classList.contains("rm"),false);themeIcon();
 sndIcon();setLang(lang);
 if(initGL()){size();requestAnimationFrame(frame)}else{size();document.body.insertAdjacentHTML("afterbegin",'<div class="fallback" aria-hidden="true"></div>');requestAnimationFrame(frame)}
 document.fonts.ready.then(()=>{measure();if(!MQ.length)mqBuild();if(!pre)setTimeout(()=>runDemo(0),700)});
