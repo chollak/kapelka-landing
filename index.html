@@ -116,7 +116,7 @@ h1 .l{display:inline-block;font-weight:var(--w,300);transition:font-weight .3s}
 .pre.out{opacity:0}
 body.loading{overflow:hidden}
 body.loading .wrap,body.loading .bar{opacity:0}
-.wrap,.bar{transition:opacity .8s ease}
+.wrap{transition:opacity .8s ease}.bar{transition:opacity .8s ease,transform .5s cubic-bezier(.2,.8,.2,1)}.bar.hid{transform:translateY(calc(-100% - 8px))}.bar:focus-within{transform:none}
 /* voice */
 .mic{flex:none;width:clamp(54px,5.4vw,76px);height:clamp(54px,5.4vw,76px);border-radius:50%;background:var(--track);display:grid;place-items:center;transition:transform .3s var(--spring),background .2s;touch-action:none}
 .mic svg{width:40%;height:40%}
@@ -310,7 +310,7 @@ body.loading .wrap,body.loading .bar{opacity:0}
 .ticket.on{opacity:1;transform:translate(var(--x),var(--y)) scale(1)}
 .ticket span{border-radius:999px;padding:8px 14px;font:600 15px/1 var(--text);color:#141416;white-space:nowrap}.ticket span.m{background:color-mix(in srgb,var(--bg) 16%,transparent);color:var(--bg);font-weight:500}
 /* 4. one record, three devices in 3D */
-.slide.every{justify-content:center;gap:clamp(18px,4vh,40px);padding:calc(44px + 2*clamp(16px,2.4vw,32px)) max(4vw,16px) clamp(16px,3vh,28px)}
+.slide.every{justify-content:center;gap:clamp(18px,4vh,40px);padding:calc(56px + 2*clamp(16px,2.4vw,32px)) max(4vw,16px) clamp(16px,3vh,28px)}
 .every>.ebg{position:absolute;left:0;top:50%;white-space:nowrap;font:200 clamp(90px,16vw,280px)/1 var(--disp);letter-spacing:-.07em;color:color-mix(in srgb,var(--ink) 5%,transparent);pointer-events:none;z-index:0;will-change:transform}
 .stage3{position:relative;z-index:2;width:100%;flex:1;min-height:0;max-height:560px;perspective:1600px;display:grid;place-items:center}
 .every .plat{display:flex;gap:clamp(12px,2vw,28px);align-items:stretch;justify-content:center;height:100%;width:100%;max-width:none;max-height:none;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
@@ -391,7 +391,7 @@ body.loading .wrap,body.loading .bar{opacity:0}
 .dots button[aria-current=true] i{background:var(--ink);height:20px;border-radius:4px}
 .dots button span{position:absolute;right:34px;white-space:nowrap;font-size:12px;font-weight:600;background:var(--ink);color:var(--bg);padding:5px 10px;border-radius:999px;opacity:0;translate:6px 0;transition:.25s;pointer-events:none}
 .dots button:hover span,.dots button:focus-visible span{opacity:1;translate:0 0}
-@media(max-width:700px){.dots{display:none}}
+@media(max-width:1000px){.dots{display:none}}
 /* footer controls */
 .fctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .sw{height:40px;padding:0 6px 0 14px;border-radius:999px;display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:500;background:var(--track)}
@@ -868,12 +868,12 @@ let pT=[],pN=0,pBal=1245000;
 const PC={"Transport":"#cfe3ff","Транспорт":"#cfe3ff","Food":"#ffdcc8","Еда":"#ffdcc8","Cafe":"#ffd6e0","Кафе":"#ffd6e0","Groceries":"#fbefb3","Продукты":"#fbefb3"};
 function pSeed(){const L=T[lang],seed=L.sheet.slice(3,6);const html=seed.map(r=>`<div class="row"><i style="background:${PC[r[1]]}"></i><span>${r[3]}</span><b>−${r[2]}</b></div>`).join("");$("#maList").innerHTML=html;$("#ioList").innerHTML=html;$("#chat").innerHTML="";tgIn.value="";pBal=1245000;$("#maBal").textContent=$("#ioBal").textContent="−"+fmt(pBal)}
 function pStop(){pT.forEach(clearTimeout);pT=[]}
-function pStart(){pStop();if(pUser)return;pSeed();pCycle()}
-function pCycle(){const L=T[lang],ph=L.tgPh[pN%L.tgPh.length];pN++;const at=(ms,f)=>pT.push(setTimeout(f,reduce?0:ms));
+function pStart(){pStop();if(pUser)return;pSeed();if(!reduce)pCycle()}
+function pCycle(){if(reduce||pUser)return;pT=[];const L=T[lang],ph=L.tgPh[pN%L.tgPh.length];pN++;const at=(ms,f)=>pT.push(setTimeout(f,ms));
  [...ph].forEach((c,i)=>at(300+i*90,()=>{if(pUser)return;tgIn.value+=c;tick()}));const t=300+ph.length*90+300;
  at(t,()=>{if(pUser)return;tgIn.value="";pSend(ph,false)});at(t+3200,()=>{if(!pUser)pCycle()})}
 /* the live bot: one message, the drop sorts every amount into its category */
-function pSend(ph,user){const L=T[lang],recs=parse(ph),at=(ms,f)=>pT.push(setTimeout(f,reduce?0:ms));
+function pSend(ph,user){const L=T[lang],recs=parse(ph),at=(ms,f)=>pT.push(setTimeout(f,reduce?Math.min(ms,400):ms));
  const m=document.createElement("div");m.className="msg me";m.textContent=ph;$("#chat").append(m);whoosh();trim();
  const look=recs.map(r=>{const c=CATS[r.ci];return{r,c,col:c?`var(${c.c})`:"var(--mist)",name:c?c[lang]:L.other,sg:c&&c.inc?"+":"−"}});
  if(look.length)beams(look[0].col);
@@ -955,14 +955,14 @@ mqDark.addEventListener("change",themeIcon);
 
 /* ---------- calm mode: the page's own "reduce motion" switch ---------- */
 function setCalm(on,user){reduce=on||sysReduce;root.classList.toggle("rm",on);if(user)store.set("kp-motion",on?"0":"1");
- document.querySelectorAll(".sw.mtog").forEach(b=>b.setAttribute("aria-checked",reduce));if(MQ.length)MQ.forEach(r=>reduce?r.a.pause():mqOn&&r.a.play());if(reduce){mq.style.transform="";cur.classList.remove("on")}}
+ document.querySelectorAll(".sw.mtog").forEach(b=>b.setAttribute("aria-checked",reduce));if(MQ.length)MQ.forEach(r=>reduce?r.a.pause():mqOn&&r.a.play());if(reduce){mq.style.transform="";cur.classList.remove("on")}if(user&&$("#s3").classList.contains("in"))pStart()}
 document.querySelectorAll(".mtog").forEach(b=>b.onclick=()=>{const on=!root.classList.contains("rm");setCalm(on,true);showToast(on?T[lang].calmOn:T[lang].calmOff,2200);track("calm-"+(on?"on":"off"))});
 
 /* ---------- section dots: where am I, jump anywhere (keyboard too) ---------- */
 const dotsEl=$("#dots");let dotIds=[],dotCur=-1,dotQ=0;
 function dotsBuild(){dotIds=["hero",...slides.map(s=>s.id)];dotsEl.setAttribute("aria-label",lang==="ru"?"Разделы":"Sections");dotsEl.innerHTML=dotIds.map((id,i)=>`<button type="button" data-go="${id}"><i></i><span>${T[lang].secs[i]||id}</span></button>`).join("");dotCur=-1;dotsFx()}
 dotsEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const el=document.getElementById(b.dataset.go);scrollTo({top:el.offsetTop,behavior:reduce?"auto":"smooth"});tick()});
-function dotsFx(){dotQ=0;const y=scrollY+innerHeight*.5;let k=0;secOff.forEach(o=>{if(o[1]<=y)k=dotIds.indexOf(o[0].id)});
+let lastSY=0;const bar=$(".bar");function dotsFx(){dotQ=0;const dy=scrollY-lastSY;if(Math.abs(dy)>6){bar.classList.toggle("hid",dy>0&&scrollY>innerHeight*.6);lastSY=scrollY}const y=scrollY+innerHeight*.5;let k=0;secOff.forEach(o=>{if(o[1]<=y)k=dotIds.indexOf(o[0].id)});
  dotsEl.classList.toggle("on",scrollY>innerHeight*.5);if(k!==dotCur){dotCur=k;[...dotsEl.children].forEach((b,i)=>b.setAttribute("aria-current",i===k))}
  const pct=maxS>0?scrollY/maxS*100:0;for(const m of [25,50,75,100])if(pct>=m-1&&depth<m){depth=m;track("scroll-"+m)}}
 addEventListener("scroll",()=>{if(!dotQ)dotQ=requestAnimationFrame(dotsFx)},{passive:true});
