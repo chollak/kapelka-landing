@@ -398,7 +398,7 @@ body.loading .wrap,body.loading .bar{opacity:0}
 .sw i{width:36px;height:22px;border-radius:999px;background:color-mix(in srgb,var(--ink) 22%,transparent);position:relative;transition:background .25s}
 .sw i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--bg);transition:transform .3s var(--spring)}
 .sw[aria-checked=true] i{background:var(--ink)}.sw[aria-checked=true] i::after{transform:translateX(14px)}
-.eggs{font-size:13px;color:var(--muted)}.eggs b{color:var(--ink)}
+.eggs{font-size:13px;color:var(--muted)}.bring{position:fixed;width:8px;height:8px;border-radius:50%;border:3px solid;pointer-events:none;z-index:30;transform:translate(-50%,-50%);contain:strict}.eggs b{color:var(--ink)}
 /* live bot: a real input inside the Telegram mock */
 .tin{padding:0 4px 0 14px;gap:6px}
 .tin input{flex:1;height:100%;border:0;background:transparent;font:inherit;color:var(--ink);outline:none;min-width:0}
@@ -669,10 +669,10 @@ function layout(){fpTop=$("#fpool").offsetTop;if(typeof leakLayout==="function")
 function size(){canvasSize();
  baseR=main.r=Math.min(innerWidth,innerHeight)*(innerWidth<701?.13:.12);tails[0].r=main.r*.62;tails[1].r=main.r*.42;target=Math.max(target,innerHeight*.06);
  if(!main.x){[main.x,main.y]=home();tails.forEach(t=>{t.x=main.x;t.y=main.y})}root.style.setProperty("--ps",Math.min(1,innerHeight*(innerWidth<701?.5:.56)/580).toFixed(3));if(typeof sinkLayout==="function"&&gCells.length&&Math.abs(grid.dataset.w-innerWidth)>40){grid.dataset.w=innerWidth;gridBuild()}layout()}
-function spawn(x,y,r,money){drops.push({x,y,vx:(Math.random()-.5)*50,vy:money?-120-Math.random()*80:30,r:r||main.r*(.26+Math.random()*.12),money});if(drops.length>15)drops.shift()}
+function spawn(x,y,r,money){drops.push({x,y,vx:(Math.random()-.5)*50,vy:money?-120-Math.random()*80:30,r:r||main.r*(.26+Math.random()*.12),money});if(drops.length>N-3)drops.shift()}
 let lastAuto=0;
 function step(dt,now){
- sp=Math.min(1,Math.max(0,scrollY/innerHeight));pourFx(dt,now);holdFx(dt,now);const rr=baseR*(1-.55*Math.min(1,sp*1.4))*(1+holdK*1.1);main.r+=(rr-main.r)*(1-Math.exp(-dt*6));tails[0].r=main.r*.62;tails[1].r=main.r*.42;
+ sp=Math.min(1,Math.max(0,scrollY/innerHeight));pourFx(dt,now);holdFx(dt,now);rainFx(dt,now);const rr=baseR*(1-.55*Math.min(1,sp*1.4))*(1+holdK*1.1-deflate*.72);deflate=Math.max(0,deflate-dt*1.1);main.r+=(rr-main.r)*(1-Math.exp(-dt*6));tails[0].r=main.r*.62;tails[1].r=main.r*.42;
  if(!ptr.active||now-ptr.last>3500){const t=now/1000,[hx,hy]=home();ptr.x=hx+innerWidth*.05*Math.sin(t*.5);ptr.y=hy+innerHeight*.05*Math.sin(t*.8)}
  if(reduce){main.x=ptr.x;main.y=ptr.y}else{main.vx+=((ptr.x-main.x)*55-main.vx*10.5)*dt;main.vy+=((ptr.y-main.y)*55-main.vy*10.5)*dt;main.x+=main.vx*dt;main.y+=main.vy*dt}
  const a=1-Math.exp(-dt*9),b=1-Math.exp(-dt*5);tails[0].x+=(main.x-tails[0].x)*a;tails[0].y+=(main.y-tails[0].y)*a;tails[1].x+=(tails[0].x-tails[1].x)*b;tails[1].y+=(tails[0].y-tails[1].y)*b;
@@ -900,8 +900,7 @@ let rain=0,lastDrip=0,knocks=0,knockT=0;const fpool=$("#fpool");
 fpool.addEventListener("pointermove",e=>{const now=performance.now();if(now-lastDrip<140||reduce)return;lastDrip=now;spawn(e.clientX,e.clientY,baseR*(.08+Math.random()*.06),false)});
 fpool.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;spawn(e.clientX,e.clientY,baseR*.22,false);plip();buzz(8)});
 $("#logo5").onclick=()=>{knocks++;clearTimeout(knockT);knockT=setTimeout(()=>knocks=0,1500);tone(600+knocks*120,700+knocks*120,.1,"triangle",.05);buzz(6);
- if(knocks>=5){knocks=0;for(let i=0;i<24;i++)setTimeout(()=>{spawn(Math.random()*innerWidth,-20,baseR*(.08+Math.random()*.12),false);if(i%3==0)plip()},reduce?0:i*70);
-  let k=0;const up=setInterval(()=>{rain=Math.min(innerHeight*.25,rain+innerHeight*.01);if(++k>25)clearInterval(up)},70);setTimeout(()=>{const dn=setInterval(()=>{rain=Math.max(0,rain-innerHeight*.006);if(!rain)clearInterval(dn)},70)},4000);
+ if(knocks>=5){knocks=0;rainT=innerHeight*.25;rainUntil=performance.now()+3400;clearTimeout(rainOff);rainOff=setTimeout(()=>rainT=0,4600);
   egg("rain",T[lang].egg);buzz([20,40,20,40,60])}};
 
 /* finale: phone tilts toward the pointer, waitlist form */
@@ -932,15 +931,33 @@ function pourFx(dt,now){party=Math.max(0,party-dt*.12);partyPh+=dt*party*.9;let 
 function partyTime(){party=1;egg("party",T[lang].eggParty);for(let i=0;i<10;i++)setTimeout(()=>{spawn(main.x,main.y,baseR*(.08+Math.random()*.1),true);const d=drops[drops.length-1];d.vx=(Math.random()-.5)*700;d.vy=-700-Math.random()*500;pop(i%5)},reduce?0:i*90)}
 
 /* ---------- secret: press and hold the drop, it swells and bursts ---------- */
-let hold=null,holdK=0;
+let hold=null,holdK=0,deflate=0;
 addEventListener("pointerdown",e=>{if(e.button>0||pre)return;if(e.target.closest&&e.target.closest("button,a,input,label,textarea,form,[contenteditable],.mt,.ph,.dev,.tile,.hb,.lres,.chip"))return;
  if(Math.hypot(e.clientX-main.x,e.clientY-main.y)>main.r*1.15)return;hold={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),n:0}},{passive:true});
 addEventListener("pointermove",e=>{if(hold&&e.pointerId===hold.id&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)>40)hold=null},{passive:true});
 addEventListener("pointerup",()=>hold=null);addEventListener("pointercancel",()=>hold=null);
 function holdFx(dt,now){if(!hold){holdK=Math.max(0,holdK-dt*3);return}const k=Math.min(1,(now-hold.t-150)/1400);if(k<=0)return;holdK=k;
  const n=Math.floor(k*8);if(n>hold.n){hold.n=n;tone(300+n*70,320+n*70,.08,"sine",.04);buzz(5)}if(k>=1){hold=null;burst()}}
-function burst(){holdK=0;main.r=baseR*.25;for(let i=0;i<18;i++){const a=i/18*Math.PI*2,v=500+Math.random()*500;spawn(main.x,main.y,baseR*(.07+Math.random()*.1),i%3===0);const d=drops[drops.length-1];d.vx=Math.cos(a)*v;d.vy=Math.sin(a)*v-300}
- [523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,f*1.5,.2,"sine",.06),i*60));buzz([30,30,60]);egg("drop",T[lang].eggDrop)}
+/* rain (logo x5): the level eases to its target, drops fall at a steady rate */
+let rainT=0,rainUntil=0,rainOff=0,lastRain=0;
+function rainFx(dt,now){if(Math.abs(rainT-rain)>.5)rain+=(rainT-rain)*(1-Math.exp(-dt*1.4));else rain=rainT;
+ if(now<rainUntil&&!reduce&&now-lastRain>(coarse?95:70)){lastRain=now;spawn(Math.random()*innerWidth,-30,baseR*(.06+Math.random()*.1),false);const d=drops[drops.length-1];d.vx=-60+Math.random()*40;d.vy=250+Math.random()*350;if(Math.random()<.3)plip()}}
+/* the burst is never the same twice: a crown, a jet or two fans, aimed somewhere new, with drops that split in the air */
+const BK=["crown","jet","fan"],RING=["#ff8fb1","#7fb2ff","#4fd39a","#ffc94d","#a98bff","#ff9f6e"];let lastBK="";
+function ring(x,y,c,d,size){const e=document.createElement("i");e.className="bring";e.style.cssText=`left:${x}px;top:${y}px;border-color:${c}`;document.body.append(e);
+ e.animate([{width:"8px",height:"8px",opacity:1},{width:size*20+"px",height:size*20+"px",opacity:0}],{duration:760,delay:d,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"}).onfinish=()=>e.remove()}
+function splitDrop(d){if(!drops.includes(d))return;drops=drops.filter(o=>o!==d);const k=2+Math.floor(Math.random()*2);for(let i=0;i<k;i++){spawn(d.x,d.y,d.r*(.5+Math.random()*.2),false);const c=drops[drops.length-1];c.vx=d.vx*.6+(Math.random()-.5)*500;c.vy=d.vy*.5-150-Math.random()*250}plip()}
+function burst(){holdK=0;let kind;do kind=BK[Math.floor(Math.random()*BK.length)];while(kind===lastBK);lastBK=kind;
+ const base=Math.atan2(innerHeight*.55-main.y,innerWidth*.45-main.x)+(Math.random()-.5)*1.5,n=11+Math.floor(Math.random()*6),x0=main.x,y0=main.y,r0=main.r;
+ for(let i=0;i<n;i++){let a,v;
+  if(kind==="crown"){a=base+(i/(n-1)-.5)*2.4+(Math.random()-.5)*.3;v=380+Math.random()*520}
+  else if(kind==="jet"){a=base+(Math.random()-.5)*.5;v=300+Math.random()*900}
+  else{a=base+(i%2?1:-1)*(.7+Math.random()*.6);v=350+Math.random()*600}
+  const big=Math.random()<.28;spawn(x0+Math.cos(a)*r0*.6,y0+Math.sin(a)*r0*.6,baseR*(big?.13+Math.random()*.07:.045+Math.random()*.065),i%4===0);
+  const d=drops[drops.length-1];d.vx=Math.cos(a)*v;d.vy=Math.sin(a)*v;if(big&&!reduce)setTimeout(()=>splitDrop(d),200+Math.random()*260)}
+ main.vx-=Math.cos(base)*(kind==="jet"?1600:700);main.vy-=Math.sin(base)*(kind==="jet"?1600:700);deflate=1;party=Math.max(party,.85);
+ const c1=RING[Math.floor(Math.random()*RING.length)],c2=RING[Math.floor(Math.random()*RING.length)];if(!reduce){ring(x0,y0,c1,0,r0/14);ring(x0,y0,c2,110,r0/9)}
+ const sc=[[523,659,784,1047],[440,554,659,880],[587,740,880,1175]][Math.floor(Math.random()*3)];sc.forEach((f,i)=>setTimeout(()=>tone(f,f*1.5,.2,"sine",.06),i*(40+Math.random()*50)));buzz([30,30,60]);egg("drop",T[lang].eggDrop)}
 
 /* ---------- theme: a drop spills the other colour over the page ---------- */
 const thm=$("#thm"),metaTC=document.querySelectorAll("meta[name=theme-color]");
