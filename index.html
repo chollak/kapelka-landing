@@ -910,7 +910,7 @@ s4.addEventListener("pointermove",e=>{if(reduce)return;const r=phone.getBounding
 s4.addEventListener("pointerleave",()=>phone.style.transform="");
 $("#wl").addEventListener("submit",e=>{e.preventDefault();track("waitlist");buzz([10,30,10]);tone(660,990,.3,"sine",.05);toast.textContent=T[lang].wlOk;toast.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>toast.classList.remove("on"),3000)});
 /* ---------- analytics: GoatCounter, no cookies; stays off until GC is set ---------- */
-const GC="";const gcQ=[],gcSent=new Set();
+const GC=location.hostname==="chollak.github.io"?"kapelka":"";const gcQ=[],gcSent=new Set();
 function track(ev){if(!GC)return;const g=window.goatcounter;if(g&&g.count){try{g.count({path:ev,title:ev,event:true})}catch(e){}}else if(gcQ.length<30)gcQ.push(ev)}
 function trackOnce(ev){if(gcSent.has(ev))return;gcSent.add(ev);track(ev)}
 if(GC)addEventListener("load",()=>{const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";sc.dataset.goatcounter=`https://${GC}.goatcounter.com/count`;sc.onload=()=>setTimeout(()=>gcQ.splice(0).forEach(track),300);document.head.append(sc)});
